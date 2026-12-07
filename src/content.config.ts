@@ -56,7 +56,7 @@ const crossing = defineCollection({
         frequency: z.string(),
         hours: z.string(),
         adultEUR: z.number(),
-        bikeEUR: z.number(),
+        bikeEUR: z.number().optional(),
         phone: z.string().optional(),
         url: z.string().url().optional(),
         booking: z.enum(['online', 'phone-or-dock']),

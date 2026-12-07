@@ -33,7 +33,7 @@ const operadores = f.scheduledOperators.map((op) => ({
   frecuencia: ol[op.frequency] ?? op.frequency,
   horario: op.hours,
   precio: `${op.adultEUR} €`,
-  bici: `${op.bikeEUR} €`,
+  bici: op.bikeEUR === undefined ? '—' : `${op.bikeEUR} €`,
   reserva: ol[op.booking] ?? op.booking,
   telefono: op.phone,
   url: op.url,
@@ -86,7 +86,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
         </div>
         <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-white leading-tight">Caminha → A Guarda: Ferry y Taxi-Barco — Qué Funciona en 2026</h1>
         <p class="text-slate-300 text-base leading-relaxed">
-          El cruce del río Miño entre Caminha (Portugal) y A Guarda (España) funciona a diario. Varios servicios de taxi-barco autorizados sustituyeron al antiguo ferry: Xacobeo Transfer publica nueve salidas fijas al día, Taxi Boat Peregrinos navega a demanda las 24 horas, la travesía dura unos 10 minutos y hay un nuevo ferry municipal anunciado por la Câmara de Caminha, sin fecha de inicio confirmada; no cuentes con él. Esta página cubre operadores, precios, reservas y la alternativa terrestre.
+          El cruce del río Miño entre Caminha (Portugal) y A Guarda (España) funciona a diario. Varios servicios de taxi-barco autorizados sustituyeron al antiguo ferry: Xacobeo Transfer solo cruza de 08:00 a 09:00 (hora portuguesa) de noviembre a marzo. Taxi Boat Peregrinos cruza a demanda, de 06:00 a 17:00 (hora portuguesa) en temporada. Cierra en invierno y vuelve el 1 de marzo. La travesía dura unos 10 minutos y hay un nuevo ferry municipal anunciado por la Câmara de Caminha, sin fecha de inicio confirmada; no cuentes con él. Esta página cubre operadores, precios, reservas y la alternativa terrestre.
         </p>
         <p class="mt-3 text-sm text-slate-300">
           Actualizado en {UPDATED_MONTH} ·
@@ -136,7 +136,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             Contactos del cruce — guárdalos en tu móvil
           </h2>
           <ul class="space-y-2 text-sm">
-            <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:+351913254110" class="font-bold text-forest-700 hover:underline no-underline">+351 913 254 110</a> <span class="text-slate-600">Taxi Boat Peregrinos — cada 30 min, 07:00–17:00</span></li>
+            <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:+351913254110" class="font-bold text-forest-700 hover:underline no-underline">+351 913 254 110</a> <span class="text-slate-600">Taxi Boat Peregrinos — a demanda, de 06:00 a 17:00 (hora portuguesa) en temporada. Cierra en invierno y vuelve el 1 de marzo</span></li>
             <li class="flex flex-wrap items-baseline gap-x-2"><a href="https://xacobeotransfer.com/es/horarios-ferry-caminha-a-guarda/" rel="noopener noreferrer" target="_blank" class="font-bold text-forest-700 hover:underline no-underline">xacobeotransfer.com</a> <span class="text-slate-600">Xacobeo Transfer — reserva online, 9 salidas 07:00–15:30</span></li>
             <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:112" class="font-bold text-forest-700 hover:underline no-underline">112</a> <span class="text-slate-600">Emergencias (Portugal y España)</span></li>
           </ul>
@@ -306,7 +306,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
                 Por eso el cruce actual funciona con <strong>taxi-barcos pequeños y de poco calado</strong> — pasan sobre los bancos de arena que vencieron al ferry — y por eso el sustituto anunciado para 2026 es específicamente un diseño de calado reducido. Los episodios de sedimentación siguen afectando al estuario tras veranos secos y grandes temporales atlánticos, así que salidas concretas pueden cancelarse con poco aviso incluso en temporada.
               </p>
               <p>
-                Conclusión práctica: <strong>el cruce funciona a diario, pero confirma siempre los barcos del día</strong> — online con Xacobeo Transfer, por teléfono con Taxi Boat Peregrinos, o en tu albergue la noche anterior. Si el tiempo o el río detienen todo, el desvío terrestre de más abajo siempre está disponible.
+                Conclusión práctica: <strong>confirma qué barcos cruzan el día que viajas</strong> — online con Xacobeo Transfer, por teléfono con Taxi Boat Peregrinos en temporada, o en tu albergue la noche anterior. Si el tiempo o el río detienen todo, el desvío terrestre de más abajo siempre está disponible.
               </p>
             </div>
           </div>
@@ -448,7 +448,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             </div>
             <div class="p-6 space-y-4 text-slate-700 text-sm leading-relaxed">
               <p>
-                La alternativa garantizada cuando ninguna embarcación está cruzando: toma el tren CP Linha do Minho de Caminha a <strong>Valença</strong> y luego cruza a pie el puente internacional hasta <strong>Tui</strong> (España). Este desvío añade aproximadamente 15–20 km respecto al cruce en ferry, pero siempre es posible, en todas las estaciones, con cualquier tiempo — el puente Tui–Valença es accesible a peatones las 24 horas.
+                La alternativa garantizada cuando ninguna embarcación está cruzando: toma el tren CP Linha do Minho de Caminha a <strong>Valença</strong> y luego cruza a pie el puente internacional hasta <strong>Tui</strong> (España). Este desvío añade aproximadamente 15–20 km respecto al cruce en ferry, pero siempre es posible, en todas las estaciones, con cualquier tiempo — el puente Tui–Valença está abierto a peatones de día y de noche.
               </p>
               <p>
                 <strong>Nota sobre la ruta:</strong> Tui es la puerta de entrada al <em>Camino Portugués Interior</em>, no al Camino de la Costa. La mayoría de los peregrinos afectados por el cierre del ferry simplemente continúan por el Camino Interior a través de Tui — ambos caminos llevan a Santiago de Compostela.
@@ -581,12 +581,12 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             <div>
               <p class="font-semibold text-slate-800">Taxi Boat Peregrinos</p>
               <a href="tel:+351913254110" class="text-forest-700 hover:underline no-underline font-medium cursor-pointer">+351 913 254 110</a>
-              <p class="text-xs text-slate-500">Cada 30 min, 07:00–17:00 · 6 € (7 € bici)</p>
+              <p class="text-xs text-slate-500">A demanda, de 06:00 a 17:00 (hora portuguesa) en temporada. Cierra en invierno y vuelve el 1 de marzo · 7 €</p>
             </div>
             <div>
               <p class="font-semibold text-slate-800">Xacobeo Transfer</p>
               <a href="https://xacobeotransfer.com" rel="noopener" target="_blank" class="text-forest-700 hover:underline no-underline font-medium cursor-pointer">xacobeotransfer.com</a>
-              <p class="text-xs text-slate-500">Cada hora, 07:30–15:30 · 6 € (8 € bici) · reserva online</p>
+              <p class="text-xs text-slate-500">Nov–mar: solo de 08:00 a 09:00 (hora portuguesa) · 9 € (10 € con bici) · reserva online</p>
             </div>
             <div class="flex items-center gap-2 text-slate-600 pt-1 border-t border-slate-100">
               <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>

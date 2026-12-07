@@ -33,7 +33,7 @@ const operadores = f.scheduledOperators.map((op) => ({
   frequencia: ol[op.frequency] ?? op.frequency,
   horario: op.hours,
   preco: `€${op.adultEUR}`,
-  bicicleta: `€${op.bikeEUR}`,
+  bicicleta: op.bikeEUR === undefined ? '—' : `€${op.bikeEUR}`,
   reserva: ol[op.booking] ?? op.booking,
   telefone: op.phone,
   url: op.url,
@@ -79,7 +79,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
       </nav>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-white tracking-tight">Caminha → A Guarda: Ferry e Táxi Fluvial — O Que Funciona em 2026</h1>
       <p class="text-slate-300 max-w-2xl text-base leading-relaxed">
-        A travessia do rio Minho entre Caminha (Portugal) e A Guarda (Espanha) funciona diariamente. Vários serviços de táxi fluvial licenciados substituíram o antigo ferry: a Xacobeo Transfer publica nove partidas fixas por dia, a Taxi Boat Peregrinos navega a pedido 24 horas por dia, a viagem demora cerca de 10 minutos e está anunciado pela Câmara de Caminha um novo ferry municipal sem data confirmada de arranque; não conte com ele. Esta página cobre operadores, preços, reservas e a alternativa terrestre.
+        A travessia do rio Minho entre Caminha (Portugal) e A Guarda (Espanha) funciona diariamente. Vários serviços de táxi fluvial licenciados substituíram o antigo ferry: A Xacobeo Transfer só faz travessias das 08:00 às 09:00 (hora portuguesa) de novembro a março. A Taxi Boat Peregrinos faz travessias a pedido, das 06:00 às 17:00 (hora portuguesa) na época de funcionamento. Encerra no inverno e regressa a 1 de março. A viagem demora cerca de 10 minutos e está anunciado pela Câmara de Caminha um novo ferry municipal sem data confirmada de arranque; não conte com ele. Esta página cobre operadores, preços, reservas e a alternativa terrestre.
       </p>
       <p class="mt-3 text-sm text-slate-300">
         Atualizado em {UPDATED_MONTH} ·
@@ -126,7 +126,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             Contactos da travessia — guarda no telemóvel
           </h2>
           <ul class="space-y-2 text-sm">
-            <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:+351913254110" class="font-bold text-forest-700 hover:underline no-underline">+351 913 254 110</a> <span class="text-slate-600">Taxi Boat Peregrinos — a cada 30 min, 07:00–17:00</span></li>
+            <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:+351913254110" class="font-bold text-forest-700 hover:underline no-underline">+351 913 254 110</a> <span class="text-slate-600">Taxi Boat Peregrinos — a pedido, das 06:00 às 17:00 (hora portuguesa) na época de funcionamento. Encerra no inverno e regressa a 1 de março</span></li>
             <li class="flex flex-wrap items-baseline gap-x-2"><a href="https://xacobeotransfer.com/pt/horarios-ferry-caminha-a-guarda-pt/" rel="noopener noreferrer" target="_blank" class="font-bold text-forest-700 hover:underline no-underline">xacobeotransfer.com</a> <span class="text-slate-600">Xacobeo Transfer — reserva online, 9 partidas 07:00–15:30</span></li>
             <li class="flex flex-wrap items-baseline gap-x-2"><a href="tel:112" class="font-bold text-forest-700 hover:underline no-underline">112</a> <span class="text-slate-600">Emergência (Portugal e Espanha)</span></li>
           </ul>
@@ -298,7 +298,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
                 É por isso que a travessia atual funciona com <strong>táxis fluviais pequenos e de calado reduzido</strong> — passam por cima dos bancos de areia que venceram o ferry — e por isso o substituto anunciado para 2026 é especificamente um desenho de calado reduzido. Os episódios de assoreamento continuam a afetar o estuário depois de verões secos e grandes tempestades atlânticas, pelo que partidas individuais podem ser canceladas com pouco aviso, mesmo na época alta.
               </p>
               <p>
-                Conclusão prática: <strong>a travessia funciona diariamente, mas confirme sempre os barcos do dia</strong> — online com a Xacobeo Transfer, por telefone com a Taxi Boat Peregrinos, ou no seu albergue na véspera. Se o tempo ou o rio pararem tudo, o desvio terrestre abaixo está sempre disponível.
+                Conclusão prática: <strong>confirme que barcos fazem a travessia no dia da viagem</strong> — online com a Xacobeo Transfer, por telefone com a Taxi Boat Peregrinos na época de funcionamento, ou no seu albergue na véspera. Se o tempo ou o rio pararem tudo, o desvio terrestre abaixo está sempre disponível.
               </p>
             </div>
           </div>
@@ -428,7 +428,7 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             </div>
             <div class="p-6 space-y-4 text-slate-700 text-sm leading-relaxed">
               <p>
-                A alternativa garantida quando nenhum barco está a fazer a travessia: tome o comboio da Linha do Minho de Caminha para <strong>Valença</strong>, a cidade fronteiriça portuguesa amuralhada, e depois atravesse a pé a ponte internacional para <strong>Tui</strong> (Espanha). Este desvio acrescenta aproximadamente 15–20 km de caminhada em estrada/caminho em comparação com a travessia direta de ferry, mas está sempre disponível, em todas as épocas e condições meteorológicas — a ponte Tui–Valença é acessível a peões 24 horas por dia.
+                A alternativa garantida quando nenhum barco está a fazer a travessia: tome o comboio da Linha do Minho de Caminha para <strong>Valença</strong>, a cidade fronteiriça portuguesa amuralhada, e depois atravesse a pé a ponte internacional para <strong>Tui</strong> (Espanha). Este desvio acrescenta aproximadamente 15–20 km de caminhada em estrada/caminho em comparação com a travessia direta de ferry, mas está sempre disponível, em todas as épocas e condições meteorológicas — a ponte Tui–Valença está aberta a peões de dia e de noite.
               </p>
               <p>
                 <strong>Nota importante sobre o percurso:</strong> Tui é o portal para o <em>Caminho Português Interior</em>, não para a Rota Costeira. A maioria dos peregrinos apanhados pelo encerramento do ferry simplesmente continua pelo Caminho Interior e aceita a variação do percurso — ambas as rotas levam a Santiago de Compostela.
@@ -574,12 +574,12 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
             <div>
               <p class="font-semibold text-slate-800">Taxi Boat Peregrinos</p>
               <a href="tel:+351913254110" class="text-forest-700 hover:underline no-underline font-medium cursor-pointer">+351 913 254 110</a>
-              <p class="text-xs text-slate-500">De 30 em 30 min, 07:00–17:00 · €6 (€7 bicicleta)</p>
+              <p class="text-xs text-slate-500">A pedido, das 06:00 às 17:00 (hora portuguesa) na época de funcionamento. Encerra no inverno e regressa a 1 de março · €7</p>
             </div>
             <div>
               <p class="font-semibold text-slate-800">Xacobeo Transfer</p>
               <a href="https://xacobeotransfer.com" rel="noopener" target="_blank" class="text-forest-700 hover:underline no-underline font-medium cursor-pointer">xacobeotransfer.com</a>
-              <p class="text-xs text-slate-500">De hora em hora, 07:30–15:30 · €6 (€8 bicicleta) · reserva online</p>
+              <p class="text-xs text-slate-500">Nov–mar: apenas das 08:00 às 09:00 (hora portuguesa) · €9 (€10 com bicicleta) · reserva online</p>
             </div>
             <div class="flex items-center gap-2 text-slate-600 pt-1 border-t border-slate-100">
               <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
