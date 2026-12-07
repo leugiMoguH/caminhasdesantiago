@@ -21,6 +21,10 @@ const t = {
     coastalRoute: 'Coastal Route',
     planner: 'Trip Planner',
     menuLabel: 'Open navigation menu',
+    mainNav: 'Main navigation',
+    mobileNav: 'Mobile navigation',
+    currentLanguage: 'Current language',
+    switchLanguage: 'Switch to',
     skipNav: 'Skip to main content',
   },
   es: {
@@ -33,6 +37,10 @@ const t = {
     coastalRoute: 'Camino de la Costa',
     planner: 'Planificador',
     menuLabel: 'Abrir menú de navegación',
+    mainNav: 'Navegación principal',
+    mobileNav: 'Navegación móvil',
+    currentLanguage: 'Idioma actual',
+    switchLanguage: 'Cambiar a',
     skipNav: 'Saltar al contenido principal',
   },
   pt: {
@@ -45,6 +53,10 @@ const t = {
     coastalRoute: 'Caminho da Costa',
     planner: 'Planeador',
     menuLabel: 'Abrir menu de navegação',
+    mainNav: 'Navegação principal',
+    mobileNav: 'Navegação móvel',
+    currentLanguage: 'Idioma atual',
+    switchLanguage: 'Mudar para',
     skipNav: 'Saltar para o conteúdo principal',
   },
 } as const;
@@ -133,7 +145,7 @@ const langOptions = [
         </span>
       </a>
 
-      <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5">
+      <nav aria-label={text.mainNav} class="hidden xl:flex items-center gap-0.5">
         {baseNav.filter((n) => n.href !== `/${lang}/`).map(({ href, label }) => {
           const isActive = currentPath === href || (currentPath.startsWith(href) && href !== `/${lang}/`);
           return (
@@ -163,7 +175,7 @@ const langOptions = [
               ? (
                 <span
                   class="flex items-center gap-1 px-3 py-2.5 bg-forest-700 text-white select-none"
-                  aria-label={`Current language: ${code}`}
+                  aria-label={`${text.currentLanguage}: ${code}`}
                 >
                   {code}
                 </span>
@@ -173,7 +185,7 @@ const langOptions = [
                   href={href}
                   hreflang={hreflang}
                   class="px-3 py-2.5 text-slate-600 hover:text-forest-700 hover:bg-forest-50 transition-colors no-underline cursor-pointer border-l border-slate-200"
-                  aria-label={`Switch to ${code}`}
+                  aria-label={`${text.switchLanguage} ${code}`}
                 >
                   {code}
                 </a>
@@ -201,7 +213,7 @@ const langOptions = [
 
     <nav
       id="mobile-menu"
-      aria-label="Mobile navigation"
+      aria-label={text.mobileNav}
       class="hidden xl:hidden border-t border-slate-100/80"
     >
       <div class="px-3 py-3 flex flex-col gap-1">

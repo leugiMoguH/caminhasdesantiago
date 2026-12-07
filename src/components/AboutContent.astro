@@ -26,6 +26,7 @@ const { lang } = Astro.props;
 
 const COPY = {
   en: {
+    correctionSubject: 'Correction — Way to Santiago Guide',
     breadcrumbHome: 'Home',
     breadcrumbHere: 'About',
     h1: 'About this guide',
@@ -68,6 +69,7 @@ const COPY = {
       'The guide is published in English, Spanish and Portuguese. The three versions carry the same verified facts and are updated together — a correction sent in one language is applied to all three.',
   },
   es: {
+    correctionSubject: 'Corrección para Way to Santiago Guide',
     breadcrumbHome: 'Inicio',
     breadcrumbHere: 'Sobre esta guía',
     h1: 'Sobre esta guía',
@@ -110,6 +112,7 @@ const COPY = {
       'La guía se publica en inglés, español y portugués. Las tres versiones llevan los mismos datos verificados y se actualizan juntas: una corrección enviada en un idioma se aplica a las tres.',
   },
   pt: {
+    correctionSubject: 'Correção para Way to Santiago Guide',
     breadcrumbHome: 'Início',
     breadcrumbHere: 'Sobre este guia',
     h1: 'Sobre este guia',
@@ -154,7 +157,7 @@ const COPY = {
 }[lang];
 
 const homeHref = `/${lang}/`;
-const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Correction — Way to Santiago Guide')}`;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(COPY.correctionSubject)}`;
 ---
 
 <div class="bg-gradient-to-b from-forest-50 to-white border-b border-forest-100/60">

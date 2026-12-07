@@ -8,6 +8,7 @@
  * In winter it shows the published operating window, since exact departures
  * within that window need to be confirmed with the operator.
  */
+import { getEntry } from 'astro:content';
 import { bookingSearch } from '../lib/booking';
 import { caminhaStayPath } from '../lib/clusterRoutes';
 
@@ -15,6 +16,26 @@ interface Props {
   lang: 'en' | 'es' | 'pt';
 }
 const { lang } = Astro.props;
+const { data: ferry } = (await getEntry('crossing', 'caminha-a-guarda'))!;
+
+const operatorsByFare = ferry.scheduledOperators.toSorted((a, b) => a.adultEUR - b.adultEUR);
+const cheapest = operatorsByFare[0];
+const priciest = operatorsByFare.at(-1);
+const bikeFares = ferry.scheduledOperators.flatMap(({ bikeEUR }) =>
+  bikeEUR === undefined ? [] : [bikeEUR],
+);
+const minBike = Math.min(...bikeFares);
+const maxBike = Math.max(...bikeFares);
+
+// Keep the short names used in the fare note for these two operators.
+const shortNames = new Map([
+  ['Taxi Mar Caminha', 'Taxi Mar'],
+  ['Xacobeo Transfer', 'Xacobeo'],
+]);
+const operatorName = (name: string) => shortNames.get(name) ?? name;
+const from = cheapest && operatorName(cheapest.name);
+const to = priciest && operatorName(priciest.name);
+const online = priciest?.booking === 'online';
 
 // Built at build time: the Booking search is a server-side CJ deep link, so it
 // cannot be assembled in the browser.
@@ -49,7 +70,10 @@ const STRINGS = {
     beforeFirst: 'Boats start around 07:00. Your first crossings:',
     afterLast: 'Taxi Boat Peregrinos takes passengers on request until 17:00 Portuguese time in season. Confirm availability with the operator or take the overland detour via Valença and Tui.',
     lowSeasonMsg: 'Xacobeo Transfer runs only from 08:00 to 09:00 Portuguese time from November to March. Taxi Mar has reduced winter service, and Taxi Boat Peregrinos closes for winter and reopens 1 March. Confirm the day’s crossings with the operator.',
-    noteFare: 'Fares from €6 (Taxi Mar) to €9 (Xacobeo, bookable online); bikes €7–€10. Times shown are Xacobeo\u2019s published departures — other operators cross on request. Book the day before in busy months; departures flex with tide and weather.',
+    noteFare: (cheapest && priciest
+      ? `Fares from €${cheapest.adultEUR} (${from}) to €${priciest.adultEUR} (${to}${online ? ', bookable online' : ''})`
+        + (bikeFares.length ? `; bikes €${minBike}–€${maxBike}` : '') + '. '
+      : '') + 'Times shown are Xacobeo\u2019s published departures — other operators cross on request. Book the day before in busy months; departures flex with tide and weather.',
     tzNote: 'Spain is 1 hour ahead of Portugal.',
     linkOperators: 'See operator hours ↓',
     linkOverland: 'Overland backup ↓',
@@ -76,7 +100,10 @@ const STRINGS = {
     beforeFirst: 'Los barcos empiezan hacia las 07:00. Tus primeras travesías:',
     afterLast: 'En temporada, Taxi Boat Peregrinos cruza a demanda hasta las 17:00 (hora portuguesa). Confirma la disponibilidad con el operador o toma el desvío terrestre por Valença y Tui.',
     lowSeasonMsg: 'De noviembre a marzo, Xacobeo Transfer solo cruza de 08:00 a 09:00 (hora portuguesa). Taxi Mar reduce el servicio en invierno y Taxi Boat Peregrinos cierra hasta el 1 de marzo. Confirma los cruces del día con el operador.',
-    noteFare: 'Tarifas desde 6 € (Taxi Mar) hasta 9 € (Xacobeo, con reserva online); bicis 7–10 €. Los horarios mostrados son las salidas publicadas de Xacobeo — los demás operadores cruzan a demanda. Reserva la víspera en meses de mucha gente; las salidas varían con la marea y el tiempo.',
+    noteFare: (cheapest && priciest
+      ? `Tarifas desde ${cheapest.adultEUR} € (${from}) hasta ${priciest.adultEUR} € (${to}${online ? ', con reserva online' : ''})`
+        + (bikeFares.length ? `; bicis ${minBike}–${maxBike} €` : '') + '. '
+      : '') + 'Los horarios mostrados son las salidas publicadas de Xacobeo — los demás operadores cruzan a demanda. Reserva la víspera en meses de mucha gente; las salidas varían con la marea y el tiempo.',
     tzNote: 'España va 1 hora por delante de Portugal.',
     linkOperators: 'Ver horarios de operadores ↓',
     linkOverland: 'Alternativa por tierra ↓',
@@ -103,7 +130,10 @@ const STRINGS = {
     beforeFirst: 'Os barcos começam por volta das 07:00. As tuas primeiras travessias:',
     afterLast: 'Na época de funcionamento, a Taxi Boat Peregrinos faz travessias a pedido até às 17:00 (hora portuguesa). Confirma a disponibilidade com o operador ou segue a alternativa por terra via Valença e Tui.',
     lowSeasonMsg: 'De novembro a março, a Xacobeo Transfer só faz travessias das 08:00 às 09:00 (hora portuguesa). A Taxi Mar tem serviço reduzido no inverno e a Taxi Boat Peregrinos encerra até 1 de março. Confirma as travessias do dia com o operador.',
-    noteFare: 'Tarifas desde €6 (Taxi Mar) até €9 (Xacobeo, com reserva online); bicicletas €7–€10. Os horários mostrados são as partidas publicadas do Xacobeo — os outros operadores atravessam a pedido. Reserva na véspera nos meses cheios; as partidas variam com a maré e o tempo.',
+    noteFare: (cheapest && priciest
+      ? `Tarifas desde €${cheapest.adultEUR} (${from}) até €${priciest.adultEUR} (${to}${online ? ', com reserva online' : ''})`
+        + (bikeFares.length ? `; bicicletas €${minBike}–€${maxBike}` : '') + '. '
+      : '') + 'Os horários mostrados são as partidas publicadas do Xacobeo — os outros operadores atravessam a pedido. Reserva na véspera nos meses cheios; as partidas variam com a maré e o tempo.',
     tzNote: 'A Espanha está 1 hora à frente de Portugal.',
     linkOperators: 'Ver horários dos operadores ↓',
     linkOverland: 'Alternativa por terra ↓',
