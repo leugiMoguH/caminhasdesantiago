@@ -19,17 +19,17 @@ relatedTopicSlugs:
   - variante-espiritual
   - finisterre-muxia
 sourceVerified: true
-lastVerified: "2026-08-10"
+lastVerified: "2026-12-07"
 sources:
   - https://www.hillwalktours.com/camino-holy-year-2027
   - https://oficinadelperegrino.com/estadisticas/
   - https://www.elcorreogallego.es/concellos/2026/07/19/camino-portugues-cuadriplica-peregrinos-padron-132543889.html
-  - https://catedraldesantiago.es/en/holy-year/
+  - https://catedraldesantiago.es/ya-esta-disponible-la-credencial-del-peregrino-del-ano-santo-compostelano-2027/
   - https://www.caminosantiago.org/cpperegrino/prensa/verprensa.asp?PrensaID=22585
 i18n:
   en:
-    metaTitle: "Xacobeo 2027: Walking the Camino Portugués in the Holy Year"
-    metaDescription: "Plan the Coastal Camino for the 2027 Holy Year: Holy Door opening, expected crowds, choosing your month and when to book accommodation."
+    metaTitle: "Xacobeo 2027 Holy Year: Dates, Holy Door & What Changes"
+    metaDescription: "The Holy Door opens on 31 December 2026 and the Holy Year runs all 2027. Key dates, the new 2027 credential, expected crowds and when to book."
     h1: "Xacobeo 2027: what the Holy Year means for the Coastal Camino"
     lead: "25 July 2027 falls on a Sunday, which makes 2027 a Holy Year — the first since 2021–22 and the last until 2032. The Holy Door opens on 31 December 2026 and stays open all year. Expect the busiest Camino on record. Here is what actually changes, and when you need to book."
     sections:
@@ -44,7 +44,7 @@ i18n:
       - heading: "The Holy Door and the plenary indulgence"
         body: "Passing through the Holy Door — the Porta Santa on Praza da Quintana, opened only in Holy Years — is what most pilgrims come for. Catholic pilgrims who want the plenary indulgence must do four things: pass through the Holy Door, go to Confession, attend Mass and receive Communion, and pray for the Pope's intentions. Confession and Communion can be made within a couple of weeks either side of the visit. Non-Catholic and non-religious pilgrims can walk through the door freely; nobody is checked at the threshold."
       - heading: "What does not change in 2027"
-        body: "⚡ The Compostela rules are the same in a Holy Year as in any other: at least the final 100 km on foot (200 km by bike), a credential, and two stamps a day. There is no special Holy Year credential and no extra paperwork. What does change is the queue at the Pilgrim's Office — use the online check-in to join the digital queue before you arrive rather than standing in Rúa das Carretas."
+        body: "⚡ The Compostela rules are the same in a Holy Year as in any other: at least the final 100 km on foot (200 km by bike), a credential, and two stamps a day. The cathedral has issued a special Holy Year 2027 edition of the credential, available since 20 November 2026 at the Pilgrim's Office and at parishes, confraternities and Camino associations it authorises — but it is a commemorative design, not a requirement: any valid credential works and there is no extra paperwork. What does change is the queue at the Pilgrim's Office — use the online check-in to join the digital queue before you arrive rather than standing in Rúa das Carretas."
     faq:
       - q: "What is Xacobeo 2027?"
         a: "Xacobeo 2027 is a Compostelan Holy Year — it happens whenever 25 July, the Feast of Saint James, falls on a Sunday, which it does in 2027. The Holy Door of Santiago Cathedral opens on 31 December 2026 and stays open until 31 December 2027, and Catholic pilgrims can obtain a plenary indulgence."
@@ -55,7 +55,7 @@ i18n:
       - q: "How far ahead should I book accommodation for 2027?"
         a: "For July, August or the week around 25 July, book 9 to 12 months ahead. For May, June and September, 6 to 9 months. For April and October, 3 to 6 months. Book your Santiago nights and flights first — they are the hardest to change later."
       - q: "Do I need a special credential or extra paperwork for the Holy Year?"
-        a: "No. The credential and the Compostela rules are identical to any other year: the final 100 km on foot or 200 km by bike, with two stamps a day. The only practical difference is a much longer queue at the Pilgrim's Office, so use the online check-in."
+        a: "No. There is a commemorative Holy Year 2027 edition of the credential (issued by the cathedral since 20 November 2026), but it is optional — any valid credential is accepted, and the Compostela rules are identical to any other year: the final 100 km on foot or 200 km by bike, with two stamps a day. The only practical difference is a much longer queue at the Pilgrim's Office, so use the online check-in."
       - q: "How do I get the plenary indulgence in 2027?"
         a: "Pass through the Holy Door on Praza da Quintana, go to Confession, attend Mass and receive Communion, and pray for the Pope's intentions. Confession and Communion can be made within roughly two weeks before or after your visit to the cathedral."
       - q: "Can non-Catholics walk through the Holy Door?"
@@ -72,8 +72,8 @@ i18n:
       - name: "Register the digital queue before you arrive"
         text: "Check in online for the Pilgrim's Office a day or two before you reach Santiago so you join the digital queue instead of waiting in the street."
   es:
-    metaTitle: "Xacobeo 2027: hacer el Camino Portugués en el Año Santo"
-    metaDescription: "Prepara el Camino de la Costa para el Año Santo 2027: apertura de la Puerta Santa, afluencia prevista, elección del mes y cuándo reservar."
+    metaTitle: "Año Xacobeo 2027: fechas, Puerta Santa y qué cambia"
+    metaDescription: "La Puerta Santa se abre el 31 de diciembre de 2026 y el Año Santo dura todo 2027. Fechas clave, la nueva credencial 2027, afluencia y cuándo reservar."
     h1: "Xacobeo 2027: qué significa el Año Santo para el Camino de la Costa"
     lead: "El 25 de julio de 2027 cae en domingo, así que 2027 es Año Santo — el primero desde 2021–22 y el último hasta 2032. La Puerta Santa se abre el 31 de diciembre de 2026 y permanece abierta todo el año. Se espera el Camino más concurrido de la historia. Esto es lo que cambia de verdad, y cuándo tienes que reservar."
     sections:
@@ -88,7 +88,7 @@ i18n:
       - heading: "La Puerta Santa y la indulgencia plenaria"
         body: "Cruzar la Puerta Santa — la Porta Santa de la Praza da Quintana, abierta solo en Años Santos — es a lo que va la mayoría. Los peregrinos católicos que quieran la indulgencia plenaria deben hacer cuatro cosas: pasar por la Puerta Santa, confesarse, asistir a Misa y comulgar, y rezar por las intenciones del Papa. La confesión y la comunión pueden hacerse en las dos semanas anteriores o posteriores a la visita. Los peregrinos no católicos y no creyentes pueden cruzar la puerta libremente; nadie comprueba nada en el umbral."
       - heading: "Lo que no cambia en 2027"
-        body: "⚡ Las normas de la Compostela son las mismas en Año Santo que en cualquier otro: al menos los últimos 100 km a pie (200 km en bici), credencial y dos sellos al día. No hay credencial especial de Año Santo ni papeleo extra. Lo que sí cambia es la cola en la Oficina del Peregrino — usa el registro online para entrar en la fila digital antes de llegar, en vez de esperar en la Rúa das Carretas."
+        body: "⚡ Las normas de la Compostela son las mismas en Año Santo que en cualquier otro: al menos los últimos 100 km a pie (200 km en bici), credencial y dos sellos al día. La catedral ha editado una credencial especial del Año Santo 2027, disponible desde el 20 de noviembre de 2026 en la Oficina del Peregrino y en parroquias, cofradías y asociaciones del Camino autorizadas por ella; es una edición conmemorativa, no un requisito: sirve cualquier credencial válida y no hay papeleo extra. Lo que sí cambia es la cola en la Oficina del Peregrino — usa el registro online para entrar en la fila digital antes de llegar, en vez de esperar en la Rúa das Carretas."
     faq:
       - q: "¿Qué es el Xacobeo 2027?"
         a: "El Xacobeo 2027 es un Año Santo Compostelano — ocurre siempre que el 25 de julio, festividad de Santiago Apóstol, cae en domingo, como sucede en 2027. La Puerta Santa de la Catedral de Santiago se abre el 31 de diciembre de 2026 y permanece abierta hasta el 31 de diciembre de 2027, y los peregrinos católicos pueden obtener la indulgencia plenaria."
@@ -99,7 +99,7 @@ i18n:
       - q: "¿Con cuánta antelación debo reservar alojamiento para 2027?"
         a: "Para julio, agosto o la semana del 25 de julio, entre 9 y 12 meses antes. Para mayo, junio y septiembre, entre 6 y 9 meses. Para abril y octubre, entre 3 y 6 meses. Reserva primero las noches en Santiago y los vuelos: son lo más difícil de cambiar después."
       - q: "¿Necesito una credencial especial o papeleo extra para el Año Santo?"
-        a: "No. La credencial y las normas de la Compostela son idénticas a cualquier otro año: los últimos 100 km a pie o 200 km en bici, con dos sellos al día. La única diferencia práctica es una cola mucho más larga en la Oficina del Peregrino, así que usa el registro online."
+        a: "No. Existe una edición conmemorativa de la credencial del Año Santo 2027 (expedida por la catedral desde el 20 de noviembre de 2026), pero es opcional: se acepta cualquier credencial válida y las normas de la Compostela son idénticas a cualquier otro año: los últimos 100 km a pie o 200 km en bici, con dos sellos al día. La única diferencia práctica es una cola mucho más larga en la Oficina del Peregrino, así que usa el registro online."
       - q: "¿Cómo consigo la indulgencia plenaria en 2027?"
         a: "Pasa por la Puerta Santa de la Praza da Quintana, confiésate, asiste a Misa y comulga, y reza por las intenciones del Papa. La confesión y la comunión pueden hacerse aproximadamente en las dos semanas anteriores o posteriores a tu visita a la catedral."
       - q: "¿Pueden los no católicos cruzar la Puerta Santa?"
@@ -116,8 +116,8 @@ i18n:
       - name: "Entra en la fila digital antes de llegar"
         text: "Regístrate online en la Oficina del Peregrino uno o dos días antes de llegar a Santiago para entrar en la fila digital en vez de esperar en la calle."
   pt:
-    metaTitle: "Xacobeo 2027: fazer o Caminho Português no Ano Santo"
-    metaDescription: "Prepare o Caminho da Costa para o Ano Santo 2027: abertura da Porta Santa, afluência prevista, escolha do mês e quando reservar alojamento."
+    metaTitle: "Ano Xacobeo 2027: datas, Porta Santa e o que muda"
+    metaDescription: "A Porta Santa abre a 31 de dezembro de 2026 e o Ano Santo dura todo o 2027. Datas-chave, a nova credencial 2027, afluência e quando reservar."
     h1: "Xacobeo 2027: o que o Ano Santo significa para o Caminho da Costa"
     lead: "25 de julho de 2027 cai a um domingo, o que faz de 2027 um Ano Santo — o primeiro desde 2021–22 e o último até 2032. A Porta Santa abre a 31 de dezembro de 2026 e fica aberta o ano inteiro. Espera-se o Caminho mais concorrido de sempre. Isto é o que muda mesmo, e quando tens de reservar."
     sections:
@@ -132,7 +132,7 @@ i18n:
       - heading: "A Porta Santa e a indulgência plenária"
         body: "Atravessar a Porta Santa — a Porta Santa da Praza da Quintana, aberta apenas em Anos Santos — é o que traz a maioria. Os peregrinos católicos que queiram a indulgência plenária têm de fazer quatro coisas: passar pela Porta Santa, confessar-se, assistir à Missa e comungar, e rezar pelas intenções do Papa. A confissão e a comunhão podem ser feitas nas duas semanas antes ou depois da visita. Peregrinos não católicos e não crentes podem atravessar a porta livremente; ninguém é verificado à entrada."
       - heading: "O que não muda em 2027"
-        body: "⚡ As regras da Compostela são as mesmas num Ano Santo e em qualquer outro: pelo menos os últimos 100 km a pé (200 km de bicicleta), credencial e dois carimbos por dia. Não há credencial especial de Ano Santo nem papelada extra. O que muda é a fila na Oficina do Peregrino — usa o registo online para entrar na fila digital antes de chegares, em vez de esperares na Rúa das Carretas."
+        body: "⚡ As regras da Compostela são as mesmas num Ano Santo e em qualquer outro: pelo menos os últimos 100 km a pé (200 km de bicicleta), credencial e dois carimbos por dia. A catedral lançou uma edição especial da credencial do Ano Santo 2027, disponível desde 20 de novembro de 2026 na Oficina do Peregrino e em paróquias, confrarias e associações do Caminho por ela autorizadas; é uma edição comemorativa, não uma obrigação: serve qualquer credencial válida e não há papelada extra. O que muda é a fila na Oficina do Peregrino — usa o registo online para entrar na fila digital antes de chegares, em vez de esperares na Rúa das Carretas."
     faq:
       - q: "O que é o Xacobeo 2027?"
         a: "O Xacobeo 2027 é um Ano Santo Compostelano — acontece sempre que 25 de julho, festa de Santiago Maior, cai a um domingo, como sucede em 2027. A Porta Santa da Catedral de Santiago abre a 31 de dezembro de 2026 e fica aberta até 31 de dezembro de 2027, e os peregrinos católicos podem obter a indulgência plenária."
@@ -143,7 +143,7 @@ i18n:
       - q: "Com quanta antecedência devo reservar alojamento para 2027?"
         a: "Para julho, agosto ou a semana de 25 de julho, 9 a 12 meses antes. Para maio, junho e setembro, 6 a 9 meses. Para abril e outubro, 3 a 6 meses. Reserva primeiro as noites em Santiago e os voos: são o mais difícil de mudar depois."
       - q: "Preciso de uma credencial especial ou papelada extra para o Ano Santo?"
-        a: "Não. A credencial e as regras da Compostela são idênticas às de qualquer outro ano: os últimos 100 km a pé ou 200 km de bicicleta, com dois carimbos por dia. A única diferença prática é uma fila muito maior na Oficina do Peregrino, por isso usa o registo online."
+        a: "Não. Existe uma edição comemorativa da credencial do Ano Santo 2027 (emitida pela catedral desde 20 de novembro de 2026), mas é opcional: aceita-se qualquer credencial válida e as regras da Compostela são idênticas às de qualquer outro ano: os últimos 100 km a pé ou 200 km de bicicleta, com dois carimbos por dia. A única diferença prática é uma fila muito maior na Oficina do Peregrino, por isso usa o registo online."
       - q: "Como obtenho a indulgência plenária em 2027?"
         a: "Passa pela Porta Santa na Praza da Quintana, confessa-te, assiste à Missa e comunga, e reza pelas intenções do Papa. A confissão e a comunhão podem ser feitas nas duas semanas antes ou depois da tua visita à catedral."
       - q: "Os não católicos podem atravessar a Porta Santa?"
