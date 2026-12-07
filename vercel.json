@@ -68,7 +68,7 @@
       ]
     },
     {
-      "source": "/:lang(en|es|pt)/embed/:path*",
+      "source": "/(en|es|pt)/embed/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
