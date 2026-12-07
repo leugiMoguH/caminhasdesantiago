@@ -1,0 +1,104 @@
+---
+import { getEntry } from 'astro:content';
+import { LANGS, SITE_URL, type Lang } from '../../../lib/clusterRoutes';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const { data: ferry } = (await getEntry('crossing', 'caminha-a-guarda'))!;
+const fromEUR = Math.min(...ferry.scheduledOperators.map((op) => op.adultEUR));
+const euro = (amount: number) => lang === 'es' ? `${amount} €` : `€${amount}`;
+const guideUrl = `${SITE_URL}/${lang}/caminha-ferry-status/`;
+const labels = ferry.i18n[lang].operatorLabels;
+const copy = {
+  en: {
+    title: 'Caminha–A Guarda crossing',
+    summary: `About ${ferry.crossingMinutes} min · From ${euro(fromEUR)} per adult (one way)`,
+    time: 'Departure times are in Portuguese local time.',
+    website: 'Website',
+    verified: 'Last verified',
+    credit: 'Full guide & updates',
+    locale: 'en-GB',
+  },
+  es: {
+    title: 'Cruce Caminha–A Guarda',
+    summary: `Unos ${ferry.crossingMinutes} min · Desde ${euro(fromEUR)} por adulto (ida)`,
+    time: 'Los horarios de salida están en hora portuguesa.',
+    website: 'Sitio web',
+    verified: 'Última verificación',
+    credit: 'Guía completa y novedades',
+    locale: 'es-ES',
+  },
+  pt: {
+    title: 'Travessia Caminha–A Guarda',
+    summary: `Cerca de ${ferry.crossingMinutes} min · Desde ${euro(fromEUR)} por adulto (ida)`,
+    time: 'Os horários de partida são em hora portuguesa.',
+    website: 'Site',
+    verified: 'Última verificação',
+    credit: 'Guia completo e atualizações',
+    locale: 'pt-PT',
+  },
+}[lang];
+const verified = new Intl.DateTimeFormat(copy.locale, {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+}).format(new Date(`${ferry.lastVerified}T00:00:00Z`));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>{copy.title}</title>
+    <style is:inline>
+      * { box-sizing: border-box; }
+      body {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: .875rem;
+        font: 1rem/1.4 system-ui, sans-serif;
+        color: #172e27;
+        background: #fff;
+        overflow-wrap: anywhere;
+      }
+      h1 { font-size: 1.3rem; }
+      h2 { font-size: 1rem; }
+      h1, h2, p { margin: 0; }
+      header p, article p { margin-top: .2rem; }
+      article, footer { border-top: 1px solid #c5d5cd; margin-top: .55rem; padding-top: .55rem; }
+      footer, .time { font-size: .875rem; }
+      a { color: #075748; }
+      a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>{copy.title}</h1>
+        <p>{copy.summary}</p>
+        <p class="time">{copy.time}</p>
+      </header>
+      {ferry.scheduledOperators.map((op) => (
+        <article>
+          <h2>{op.name}</h2>
+          <p>{lang !== 'en' && op.hoursI18n ? op.hoursI18n[lang as 'es' | 'pt'] : <span lang="en">{op.hours}</span>} · {euro(op.adultEUR)}{op.bikeEUR !== undefined && ` (${euro(op.bikeEUR)} ${labels.bike.toLocaleLowerCase(copy.locale)})`}</p>
+          {(op.phone || op.url) && (
+            <p>
+              {op.phone && <a href={`tel:${op.phone}`}>{op.phone}</a>}
+              {op.phone && op.url && ' · '}
+              {op.url && <a href={op.url} target="_blank" rel="noopener" aria-label={`${copy.website} — ${op.name}`}>{copy.website}</a>}
+            </p>
+          )}
+        </article>
+      ))}
+    </main>
+    <footer>
+      <p>{copy.verified}: <time datetime={ferry.lastVerified}>{verified}</time></p>
+      <a href={guideUrl} target="_blank" rel="noopener">{copy.credit}: Way to Santiago Guide</a>
+    </footer>
+  </body>
+</html>

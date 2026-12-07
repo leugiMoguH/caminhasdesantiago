@@ -55,6 +55,7 @@ const crossing = defineCollection({
         name: z.string(),
         frequency: z.string(),
         hours: z.string(),
+        hoursI18n: z.object({ es: z.string(), pt: z.string() }).optional(),
         adultEUR: z.number(),
         bikeEUR: z.number().optional(),
         phone: z.string().optional(),

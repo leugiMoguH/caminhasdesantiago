@@ -109,6 +109,7 @@ export default defineConfig({
         page !== 'https://waytosantiagoguide.com/' &&
         // HTML sitemap is for readers, not crawlers — all three languages out.
         !page.includes('/sitemap/') &&
+        !page.includes('/embed/') &&
         // best-albergues/* now 301-redirect to destino/* — keep redirect URLs out of the sitemap
         !page.includes('/best-albergues/') &&
         // noindex paid-traffic landing pages (EN/ES/PT) — keep out of sitemap/SEO graph
