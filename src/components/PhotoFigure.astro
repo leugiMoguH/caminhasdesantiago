@@ -7,6 +7,7 @@
  * Pass an imported asset (ImageMetadata) as `src` so Astro emits webp/avif.
  */
 import { Image } from 'astro:assets';
+import type { PhotoCredit } from '../lib/commonsPhotos';
 
 interface Props {
   src: ImageMetadata;
@@ -15,6 +16,8 @@ interface Props {
   aspect?: string;      // Tailwind aspect ratio utility, e.g. 'aspect-[3/2]'
   loading?: 'lazy' | 'eager';
   class?: string;
+  credit?: PhotoCredit;   // required for CC-licensed photos
+  creditLabel?: string;
 }
 
 const {
@@ -24,6 +27,8 @@ const {
   aspect = 'aspect-[3/2]',
   loading = 'lazy',
   class: className = '',
+  credit,
+  creditLabel = 'Photo',
 } = Astro.props;
 ---
 
@@ -38,7 +43,15 @@ const {
       class="w-full h-full object-cover"
     />
   </div>
-  {caption && (
-    <figcaption class="mt-2 text-center text-xs italic text-slate-500">{caption}</figcaption>
+  {(caption || credit) && (
+    <figcaption class="mt-2 text-center text-xs italic text-slate-500">
+      {caption}
+      {credit && (
+        <span class="block not-italic text-[11px] text-slate-400 mt-0.5">
+          {creditLabel}: <a href={credit.sourceUrl} rel="noopener" target="_blank" class="text-slate-500 underline">{credit.author}</a>,{' '}
+          <a href={credit.licenseUrl} rel="license noopener" target="_blank" class="text-slate-500 underline">{credit.license}</a>, Wikimedia Commons
+        </span>
+      )}
+    </figcaption>
   )}
 </figure>

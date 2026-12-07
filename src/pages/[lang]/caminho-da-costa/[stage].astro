@@ -21,6 +21,7 @@ import {
 import PhotoFigure from '../../../components/PhotoFigure.astro';
 import StageMap from '../../../components/StageMap.astro';
 import marginalPhoto from '../../../assets/photos/caminha-marginal-passadico.jpg';
+import { stagePhoto, creditLabel } from '../../../lib/commonsPhotos';
 import { warnIfStale, freshnessLabel } from '../../../lib/freshness';
 import { bookingSearch } from '../../../lib/booking';
 
@@ -123,6 +124,7 @@ const stayHref = bookingSearch(`${data.to}`, `wtsg-stage-${lang}-${slug}`);
 // operators, prices) to the dedicated Ferry & Logistics page — keeps this page the
 // route-stage authority and avoids competing with it for the same crossing queries.
 const isCrossingStage = slug === 'caminha-a-guarda';
+const placePhoto = stagePhoto(slug);
 const ferryAuthority = {
   en: { lead: 'This page is the route-stage overview.', cta: 'For the full ferry timetable, live operators, prices and booking, see the', link: 'Caminha–A Guarda Ferry & Logistics guide' },
   es: { lead: 'Esta página es el resumen de la etapa.', cta: 'Para el horario completo del ferry, operadores, precios y reservas, consulta la', link: 'guía Ferry y Logística Caminha–A Guarda' },
@@ -184,13 +186,25 @@ const ferryAuthority = {
 
   <!-- Stage photo -->
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-8">
-    <PhotoFigure
-      src={marginalPhoto}
-      alt="The Coastal Camino riverside walkway along the Minho estuary near Caminha"
-      caption="The Coastal Camino along the Minho estuary near Caminha"
-      loading="eager"
-      class="!my-0"
-    />
+    {placePhoto ? (
+      <PhotoFigure
+        src={placePhoto.src}
+        alt={placePhoto.caption[lang]}
+        caption={placePhoto.caption[lang]}
+        credit={placePhoto.credit}
+        creditLabel={creditLabel(lang)}
+        loading="eager"
+        class="!my-0"
+      />
+    ) : (
+      <PhotoFigure
+        src={marginalPhoto}
+        alt="The Coastal Camino riverside walkway along the Minho estuary near Caminha"
+        caption="The Coastal Camino along the Minho estuary near Caminha"
+        loading="eager"
+        class="!my-0"
+      />
+    )}
   </div>
 
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
