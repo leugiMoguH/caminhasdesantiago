@@ -1,0 +1,156 @@
+---
+/**
+ * Printable route guide: every stage + river-crossing contacts on a few A4
+ * pages. "Save as PDF" is the browser's own print dialog — no PDF library,
+ * no generated files, always in sync with the verified stage data.
+ */
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+import { LANGS, stagePath, plannerPath, SITE_URL, type Lang } from '../../lib/clusterRoutes';
+
+export async function getStaticPaths() {
+  const [stagesRaw, crossing] = await Promise.all([
+    getCollection('stages', (e) => e.data.sourceVerified),
+    getCollection('crossing'),
+  ]);
+  const sorted = stagesRaw.sort((a, b) => a.data.order - b.data.order);
+  const operators = crossing[0]?.data.scheduledOperators ?? [];
+  return LANGS.map((lang) => ({
+    params: { lang },
+    props: {
+      lang,
+      operators: operators.map((o) => ({ name: o.name, phone: o.phone ?? '', hours: o.hours })),
+      stages: sorted.map((s) => ({
+        from: s.data.from,
+        to: s.data.to,
+        km: s.data.distanceKm,
+        ascent: s.data.ascentM,
+        difficulty: s.data.difficulty,
+        lead: s.data.i18n[lang].lead,
+        url: stagePath(lang, s.id),
+        verified: s.data.lastVerified,
+      })),
+    },
+  }));
+}
+
+interface PrintStage {
+  from: string; to: string; km: number; ascent?: number;
+  difficulty: 'easy' | 'moderate' | 'hard'; lead: string; url: string; verified: string;
+}
+const { lang, stages, operators } = Astro.props as {
+  lang: Lang;
+  stages: PrintStage[];
+  operators: { name: string; phone: string; hours: string }[];
+};
+
+const T = {
+  en: {
+    title: 'Printable Camino Portugués Coastal Guide (PDF) — All Stages',
+    desc: 'Print or save as PDF a free guide to the Portuguese Coastal Camino from Porto to Santiago: every stage with distance, climb and difficulty, plus river-crossing phone numbers.',
+    h1: 'Printable Coastal Camino guide',
+    lead: 'Every stage from Porto to Santiago on a few pages, with the river-crossing phone numbers. Print it or save it as a PDF to carry offline.',
+    button: 'Print / save as PDF',
+    hint: 'In the print dialog choose "Save as PDF" as the printer.',
+    stages: 'Stages', total: 'Total', km: 'km', climb: 'climb',
+    diff: { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' },
+    crossing: 'Crossing the Minho (Caminha → A Guarda)',
+    crossingNote: 'Boats do not cross in bad weather. Phone the day before; in winter departures are fewer.',
+    emergency: 'Emergency in Portugal and Spain: 112',
+    verified: 'Checked', source: 'Up-to-date version', planner: '← Back to the planning tools',
+  },
+  es: {
+    title: 'Guía imprimible del Camino Portugués de la Costa (PDF) — Todas las etapas',
+    desc: 'Imprime o guarda en PDF una guía gratuita del Camino Portugués de la Costa de Oporto a Santiago: todas las etapas con distancia, desnivel y dificultad, y los teléfonos del cruce del río.',
+    h1: 'Guía imprimible del Camino de la Costa',
+    lead: 'Todas las etapas de Oporto a Santiago en pocas páginas, con los teléfonos del cruce del río. Imprímela o guárdala en PDF para llevarla sin conexión.',
+    button: 'Imprimir / guardar en PDF',
+    hint: 'En el cuadro de impresión elige "Guardar como PDF" como impresora.',
+    stages: 'Etapas', total: 'Total', km: 'km', climb: 'subida',
+    diff: { easy: 'Fácil', moderate: 'Moderada', hard: 'Difícil' },
+    crossing: 'Cruzar el Miño (Caminha → A Guarda)',
+    crossingNote: 'Los barcos no cruzan con mal tiempo. Llama el día antes; en invierno hay menos salidas.',
+    emergency: 'Emergencias en Portugal y España: 112',
+    verified: 'Revisado', source: 'Versión actualizada', planner: '← Volver a las herramientas de planificación',
+  },
+  pt: {
+    title: 'Guia imprimível do Caminho Português da Costa (PDF) — Todas as etapas',
+    desc: 'Imprime ou guarda em PDF um guia gratuito do Caminho Português da Costa do Porto a Santiago: todas as etapas com distância, subida e dificuldade, e os telefones da travessia do rio.',
+    h1: 'Guia imprimível do Caminho da Costa',
+    lead: 'Todas as etapas do Porto a Santiago em poucas páginas, com os telefones da travessia do rio. Imprime-o ou guarda-o em PDF para levar sem rede.',
+    button: 'Imprimir / guardar em PDF',
+    hint: 'Na janela de impressão escolhe "Guardar como PDF" como impressora.',
+    stages: 'Etapas', total: 'Total', km: 'km', climb: 'subida',
+    diff: { easy: 'Fácil', moderate: 'Moderada', hard: 'Difícil' },
+    crossing: 'Atravessar o Minho (Caminha → A Guarda)',
+    crossingNote: 'Os barcos não atravessam com mau tempo. Liga na véspera; no inverno há menos saídas.',
+    emergency: 'Emergência em Portugal e Espanha: 112',
+    verified: 'Verificado', source: 'Versão atualizada', planner: '← Voltar às ferramentas de planeamento',
+  },
+}[lang];
+
+const fmtKm = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : lang, { maximumFractionDigits: 1 });
+const totalKm = Math.round(stages.reduce((sum, s) => sum + s.km, 0));
+const path = `/${lang}/printable-guide/`;
+const i18nUrls = Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}/printable-guide/`]));
+---
+
+<MainLayout title={T.title} description={T.desc} lang={lang} schemaType="webpage" i18nUrls={i18nUrls}>
+  <style is:global>
+    @media print {
+      body > *:not(main) { display: none !important; }
+      [data-noprint] { display: none !important; }
+      .print-stage { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      @page { margin: 14mm; }
+    }
+  </style>
+
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-10 text-slate-800">
+    <p data-noprint class="mb-4 text-sm"><a href={plannerPath(lang)} class="text-forest-700 underline">{T.planner}</a></p>
+    <h1 class="text-3xl font-bold tracking-tight mb-3">{T.h1}</h1>
+    <p class="leading-relaxed mb-5">{T.lead}</p>
+
+    <div data-noprint class="mb-8 flex flex-wrap items-center gap-3">
+      <button type="button" id="print-guide" class="rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white hover:bg-forest-800">{T.button}</button>
+      <span class="text-xs text-slate-500">{T.hint}</span>
+    </div>
+
+    <h2 class="text-xl font-bold mb-3">{T.stages} · {T.total} {totalKm} {T.km}</h2>
+    <ol class="space-y-4 mb-10">
+      {stages.map((s, i) => (
+        <li class="print-stage rounded-xl border border-slate-200 p-4">
+          <p class="font-bold">
+            {i + 1}. <a href={s.url}>{s.from} → {s.to}</a>
+          </p>
+          <p class="text-sm text-slate-600 mb-1">
+            {fmtKm(s.km)} {T.km}{s.ascent ? ` · ${s.ascent} m ${T.climb}` : ''} · {T.diff[s.difficulty]}
+          </p>
+          <p class="text-sm leading-relaxed">{s.lead}</p>
+          <p class="text-[11px] text-slate-400 mt-1">{T.verified}: {s.verified}</p>
+        </li>
+      ))}
+    </ol>
+
+    <section class="print-stage rounded-xl border-2 border-earth-500 p-4 mb-6">
+      <h2 class="text-lg font-bold mb-2">{T.crossing}</h2>
+      <ul class="text-sm space-y-1 mb-2">
+        {operators.map((o) => (
+          <li><strong>{o.name}</strong>{o.phone && ` · ${o.phone}`}</li>
+        ))}
+      </ul>
+      <p class="text-sm">{T.crossingNote}</p>
+    </section>
+
+    <p class="font-bold mb-2">{T.emergency}</p>
+    <p class="text-xs text-slate-500">{T.source}: {SITE_URL}{path}</p>
+  </div>
+
+  <script>
+    document.getElementById('print-guide')?.addEventListener('click', () => {
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      w.gtag?.('event', 'guide_printed', {});
+      window.print();
+    });
+  </script>
+</MainLayout>
