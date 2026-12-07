@@ -127,7 +127,7 @@ const i18nUrls = Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}/print
             {fmtKm(s.km)} {T.km}{s.ascent ? ` · ${s.ascent} m ${T.climb}` : ''} · {T.diff[s.difficulty]}
           </p>
           <p class="text-sm leading-relaxed">{s.lead}</p>
-          <p class="text-[11px] text-slate-400 mt-1">{T.verified}: {s.verified}</p>
+          <p class="text-[11px] text-slate-500 mt-1">{T.verified}: {s.verified}</p>
         </li>
       ))}
     </ol>

@@ -2,8 +2,8 @@
 /**
  * StageMap — per-stage orientation map + GPX/elevation resources.
  *
- * Renders a keyless, JS-free OpenStreetMap embed centred on the stage (verified
- * endpoint coordinates from lib/stageGeo.ts), plus links to the exact track,
+ * Uses a tiny click-to-load script for a keyless OpenStreetMap embed centred
+ * on the stage (verified endpoint coordinates from lib/stageGeo.ts), plus links to the exact track,
  * elevation profile and downloadable GPX on authoritative pilgrim sites
  * (Gronze, Wikiloc). The map LOCATES the stage; the linked resources hold the
  * precise walking route — no route geometry is fabricated on-site.
@@ -28,6 +28,7 @@ const t = {
     gronze: 'Stage maps & elevation (Gronze)',
     wikiloc: 'GPX tracks (Wikiloc)',
     larger: 'Open in OpenStreetMap',
+    show: 'Show interactive map',
     cap: (a: string, b: string) => `Coastal Camino: ${a} → ${b}`,
   },
   es: {
@@ -37,6 +38,7 @@ const t = {
     gronze: 'Mapas y altimetría de la etapa (Gronze)',
     wikiloc: 'Tracks GPX (Wikiloc)',
     larger: 'Abrir en OpenStreetMap',
+    show: 'Mostrar mapa interactivo',
     cap: (a: string, b: string) => `Camino de la Costa: ${a} → ${b}`,
   },
   pt: {
@@ -46,6 +48,7 @@ const t = {
     gronze: 'Mapas e altimetria da etapa (Gronze)',
     wikiloc: 'Tracks GPX (Wikiloc)',
     larger: 'Abrir no OpenStreetMap',
+    show: 'Mostrar mapa interativo',
     cap: (a: string, b: string) => `Caminho da Costa: ${a} → ${b}`,
   },
 }[lang];
@@ -85,14 +88,15 @@ if (ep) {
     <h2 class="text-2xl font-bold text-forest-900 mb-4 tracking-tight">{t.h}</h2>
     <figure class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm m-0">
       <div class="relative w-full" style="aspect-ratio: 16 / 9;">
-        <iframe
-          src={map.src}
-          title={t.cap(map.from, map.to)}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          class="absolute inset-0 h-full w-full"
-          style="border:0;"
-        ></iframe>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-forest-50 p-4 text-center">
+          <p class="text-sm font-semibold text-forest-900">{map.from} → {map.to}</p>
+          <button
+            type="button"
+            data-stage-map-src={map.src}
+            data-stage-map-title={t.cap(map.from, map.to)}
+            class="cursor-pointer rounded-xl bg-forest-700 px-4 py-2 text-sm font-bold text-white hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700"
+          >{t.show}</button>
+        </div>
       </div>
       <figcaption class="flex items-center justify-between gap-3 bg-slate-50 px-4 py-2.5 text-xs text-slate-600">
         <span class="font-medium">{t.cap(map.from, map.to)}</span>
@@ -107,4 +111,25 @@ if (ep) {
       </div>
     </div>
   </section>
+)}
+
+{map && (
+  <script is:inline>
+    if (!document.documentElement.hasAttribute('data-stage-map-listener')) {
+      document.documentElement.setAttribute('data-stage-map-listener', '');
+      document.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-stage-map-src]');
+        if (!button) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = button.dataset.stageMapSrc;
+        iframe.title = button.dataset.stageMapTitle;
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.className = 'absolute inset-0 h-full w-full';
+        iframe.style.border = '0';
+        button.parentElement.replaceWith(iframe);
+        iframe.focus();
+      });
+    }
+  </script>
 )}
