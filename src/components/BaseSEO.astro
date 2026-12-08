@@ -199,7 +199,7 @@ const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : 
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical & hreflang -->
-<link rel="canonical" href={canonicalURL} />
+{!noindex && <link rel="canonical" href={canonicalURL} />}
 {alternateLanguages.map(({ lang, href }) => (
   <link rel="alternate" hreflang={lang} href={href} />
 ))}
