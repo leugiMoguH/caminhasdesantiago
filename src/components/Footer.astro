@@ -32,7 +32,7 @@ const t = {
     about: 'About this guide',
     privacy: 'Privacy Policy',
     disclaimer: 'Disclaimer',
-    copyright: `© ${year} Caminha Guide. All rights reserved.`,
+    copyright: `© ${year} Way to Santiago Guide. All rights reserved.`,
     ferryDisclaimerLabel: 'Ferry Timetable Notice',
     ferryDisclaimer: 'Ferry timetables and prices are subject to change without notice. Always verify schedules directly with the ferry operator before your crossing. This site is independently operated and has no affiliation with any transport provider.',
     independentNote: 'Independent guide — not affiliated with any Camino organisation or tourism board.',
@@ -59,7 +59,7 @@ const t = {
     about: 'Sobre esta guía',
     privacy: 'Política de Privacidad',
     disclaimer: 'Aviso Legal',
-    copyright: `© ${year} Guía de Caminha. Todos los derechos reservados.`,
+    copyright: `© ${year} Way to Santiago Guide. Todos los derechos reservados.`,
     ferryDisclaimerLabel: 'Aviso Horarios del Ferry',
     ferryDisclaimer: 'Los horarios y precios del ferry están sujetos a cambios sin previo aviso. Confirma siempre los horarios directamente con la naviera antes de tu travesía. Este sitio es independiente y no tiene ninguna afiliación con ningún proveedor de transporte.',
     independentNote: 'Guía independiente — sin afiliación con ninguna organización del Camino ni junta de turismo.',
@@ -86,7 +86,7 @@ const t = {
     about: 'Sobre este guia',
     privacy: 'Política de Privacidade',
     disclaimer: 'Aviso Legal',
-    copyright: `© ${year} Guia de Caminha. Todos os direitos reservados.`,
+    copyright: `© ${year} Way to Santiago Guide. Todos os direitos reservados.`,
     ferryDisclaimerLabel: 'Aviso sobre Horários do Ferry',
     ferryDisclaimer: 'Os horários e preços do ferry estão sujeitos a alterações sem aviso prévio. Verifique sempre os horários diretamente com o operador do ferry antes da sua travessia. Este site é operado de forma independente e não tem qualquer afiliação com nenhum fornecedor de transporte.',
     independentNote: 'Guia independente — sem afiliação com nenhuma organização do Caminho ou junta de turismo.',
@@ -157,20 +157,8 @@ const navLinks =
       <!-- Brand column -->
       <div class="lg:col-span-2">
         <a href={`/${lang}/`} class="flex items-center gap-3 no-underline mb-5 group cursor-pointer">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-600 group-hover:bg-forest-500 transition-colors shrink-0">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g stroke="#da9a4d" stroke-width="1.4" stroke-linecap="round">
-                <line x1="12" y1="18" x2="12" y2="5"/>
-                <line x1="12" y1="18" x2="7.5" y2="5.5"/>
-                <line x1="12" y1="18" x2="4" y2="8.5"/>
-                <line x1="12" y1="18" x2="16.5" y2="5.5"/>
-                <line x1="12" y1="18" x2="20" y2="8.5"/>
-              </g>
-              <path d="M4 8.5 Q5 3.5 12 3.5 Q19 3.5 20 8.5" stroke="#da9a4d" stroke-width="1.4" fill="none"/>
-              <circle cx="12" cy="18" r="1.5" fill="#da9a4d"/>
-            </svg>
-          </span>
-          <span class="font-bold text-white text-lg tracking-tight">Caminha Guide</span>
+          <img src="/favicon.svg" width="40" height="40" alt="" class="shrink-0 transition-opacity group-hover:opacity-80" />
+          <span class="font-bold text-white text-lg tracking-tight">Way to Santiago Guide</span>
         </a>
         <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
           {text.tagline}
