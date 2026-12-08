@@ -66,32 +66,32 @@ const ferryGraph = buildFerryGraph(f, LANG, PAGE_PATH);
     <!-- JSON-LD: generated from ferry.yml (single source of truth) -->
   <script type="application/ld+json" set:html={JSON.stringify(ferryGraph).replace(/</g, '\\u003c')} />
 
-  <div class="bg-gradient-to-br from-slate-800 via-slate-800 to-forest-950 text-white">
+  <div class="bg-white border-b border-slate-200">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <nav aria-label="Rasto de navegação" class="mb-5">
-        <ol class="flex items-center gap-2 text-sm text-slate-400">
-          <li><a href="/pt/" class="text-slate-300 hover:text-white no-underline hover:underline transition-colors">Início</a></li>
+        <ol class="flex items-center gap-2 text-sm text-slate-600">
+          <li><a href="/pt/" class="text-slate-600 hover:text-forest-800 no-underline hover:underline transition-colors">Início</a></li>
           <li aria-hidden="true" class="text-slate-600">›</li>
-          <li><span class="text-slate-300">Caminha</span></li>
+          <li><span class="text-slate-700">Caminha</span></li>
           <li aria-hidden="true" class="text-slate-600">›</li>
-          <li aria-current="page" class="text-slate-200 font-medium">Ferry e Logística</li>
+          <li aria-current="page" class="text-slate-700 font-medium">Ferry e Logística</li>
         </ol>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-white tracking-tight">Caminha → A Guarda: Ferry e Táxi Fluvial — O Que Funciona em 2026</h1>
-      <p class="text-slate-300 max-w-2xl text-base leading-relaxed">
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-forest-900 tracking-tight">Caminha → A Guarda: Ferry e Táxi Fluvial — O Que Funciona em 2026</h1>
+      <p class="text-slate-700 max-w-2xl text-base leading-relaxed">
         A travessia do rio Minho entre Caminha (Portugal) e A Guarda (Espanha) funciona diariamente. Vários serviços de táxi fluvial licenciados substituíram o antigo ferry: A Xacobeo Transfer só faz travessias das 08:00 às 09:00 (hora portuguesa) de novembro a março. A Taxi Boat Peregrinos faz travessias a pedido, das 06:00 às 17:00 (hora portuguesa) na época de funcionamento. Encerra no inverno e regressa a 1 de março. A viagem demora cerca de 10 minutos e está anunciado pela Câmara de Caminha um novo ferry municipal sem data confirmada de arranque; não conte com ele. Esta página cobre operadores, preços, reservas e a alternativa terrestre.
       </p>
-      <p class="mt-3 text-sm text-slate-300">
+      <p class="mt-3 text-sm text-slate-700">
         Atualizado em {UPDATED_MONTH} ·
-        <a href="#timetable" class="text-earth-300 hover:text-earth-200 font-semibold no-underline hover:underline">Ir para o horário 2026 ↓</a>
+        <a href="#timetable" class="text-earth-700 hover:text-earth-800 font-semibold no-underline hover:underline">Ir para o horário 2026 ↓</a>
       </p>
 
       <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
         {keyFacts.map(({ icon, value, label }) => (
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-4 text-center hover:bg-white/15 transition-colors">
+          <div class="bg-slate-50 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 text-center hover:bg-white/15 transition-colors">
             <div class="flex justify-center mb-2 text-earth-400" aria-hidden="true" set:html={icon} />
-            <div class="text-lg font-bold text-white">{value}</div>
-            <div class="text-xs text-slate-400 mt-0.5">{label}</div>
+            <div class="text-lg font-bold text-forest-900">{value}</div>
+            <div class="text-xs text-slate-600 mt-0.5">{label}</div>
           </div>
         ))}
       </div>
