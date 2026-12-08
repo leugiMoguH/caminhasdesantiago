@@ -1,6 +1,6 @@
 # Way to Santiago Guide
 
-> Independent, source-verified pilgrim guide to the Camino Portugués Coastal Route (Caminho Português da Costa) from Caminha to Santiago de Compostela. Deep, practical coverage of the Caminha–A Guarda river crossing, daily stages, towns, albergues, and route logistics. Content is trilingual (English, Spanish, Portuguese); English is the authoritative version and the URLs below are the English canonical pages.
+> Independent, source-verified pilgrim guide to the Camino Portugués Coastal Route (Caminho Português da Costa) from Porto to Santiago de Compostela. Deep, practical coverage of the Caminha–A Guarda river crossing, daily stages, towns, albergues, and route logistics. Content is trilingual (English, Spanish, Portuguese); English is the authoritative version and the URLs below are the English canonical pages.
 
 ## Start here
 
@@ -24,8 +24,11 @@
 - [Seixas](https://waytosantiagoguide.com/en/caminha/seixas/): The village beside Caminha on the route.
 - [Vila Praia de Âncora](https://waytosantiagoguide.com/en/caminha/vila-praia-de-ancora/): The coastal town just south of Caminha.
 
-## Coastal stages (Caminha to Santiago)
+## Coastal stages (Porto to Santiago)
 
+- [Porto → Vila do Conde](https://waytosantiagoguide.com/en/caminho-da-costa/porto-vila-do-conde/)
+- [Vila do Conde → Esposende](https://waytosantiagoguide.com/en/caminho-da-costa/vila-do-conde-esposende/)
+- [Esposende → Viana do Castelo](https://waytosantiagoguide.com/en/caminho-da-costa/esposende-viana-do-castelo/)
 - [Viana do Castelo → Caminha](https://waytosantiagoguide.com/en/caminho-da-costa/viana-do-castelo-caminha/)
 - [Caminha → A Guarda](https://waytosantiagoguide.com/en/caminho-da-costa/caminha-a-guarda/)
 - [A Guarda → Oia](https://waytosantiagoguide.com/en/caminho-da-costa/a-guarda-oia/)
@@ -39,6 +42,10 @@
 
 ## Towns on the route
 
+- [Porto](https://waytosantiagoguide.com/en/destino/porto/)
+- [Vila do Conde](https://waytosantiagoguide.com/en/destino/vila-do-conde/)
+- [Póvoa de Varzim](https://waytosantiagoguide.com/en/destino/povoa-de-varzim/)
+- [Esposende](https://waytosantiagoguide.com/en/destino/esposende/)
 - [A Guarda](https://waytosantiagoguide.com/en/destino/a-guarda/)
 - [Oia](https://waytosantiagoguide.com/en/destino/oia/)
 - [Baiona](https://waytosantiagoguide.com/en/destino/baiona/)
@@ -55,6 +62,7 @@
 - [Best time to walk](https://waytosantiagoguide.com/en/logistica/best-time-camino-portugues/): Seasons, weather and crowds.
 - [Walking in winter](https://waytosantiagoguide.com/en/logistica/winter-camino-portugues/): Which albergues stay open December–February, the A Guarda winter closure, rain, daylight and the river crossing in winter.
 - [Xacobeo 2027 Holy Year](https://waytosantiagoguide.com/en/logistica/xacobeo-2027/): Holy Door dates, expected crowds and when to book.
+- [Embeddable ferry widget](https://waytosantiagoguide.com/en/embed/ferry/): Free, script-free iframe with today's Caminha–A Guarda crossing status, for other sites to embed.
 - [Printable route guide (PDF)](https://waytosantiagoguide.com/en/printable-guide/): Every stage with distance, climb and difficulty plus river-crossing phone numbers, for printing or saving as PDF.
 - [Stage difficulty](https://waytosantiagoguide.com/en/logistica/stages-difficulty/): Terrain, elevation and how hard each section is.
 - [Getting there](https://waytosantiagoguide.com/en/logistica/getting-there/): How to reach the start by air, train and bus.
