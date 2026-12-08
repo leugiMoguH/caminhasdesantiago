@@ -17,7 +17,7 @@ import { getEntry } from 'astro:content';
 import { warnIfStale } from '../../lib/freshness';
 import { bookingSearch } from '../../lib/booking';
 import EmailSignup from '../../components/EmailSignup.astro';
-import { LANGS, ferryPath, stagePath, hubPath, caminhaStayPath, SITE_URL, type Lang } from '../../lib/clusterRoutes';
+import { LANGS, ferryPath, stagePath, logisticsPath, hubPath, caminhaStayPath, SITE_URL, type Lang } from '../../lib/clusterRoutes';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
@@ -52,15 +52,20 @@ const STATUS_MONTH = new Date(`${LAST_VERIFIED}T00:00:00Z`).toLocaleString(LOCAL
 const MACHINE_STATUS = f.status === 'running' ? 'operational' : 'suspended';
 warnIfStale('crossing/caminha-a-guarda', LAST_VERIFIED);
 
+// Build-time season: 'closed in winter' applies Nov–Feb (Lisbon).
+// ponytail: static at build time; rebuilt on content changes (reminder on 1 March).
+const buildMonth = Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Lisbon' }).format(new Date()));
+const isWinter = [11, 12, 1, 2].includes(buildMonth);
 const operators = f.scheduledOperators.map((op) => ({
   name: op.name,
   schedule: `${ol[op.frequency] ?? op.frequency}, ${lang !== 'en' && op.hoursI18n ? op.hoursI18n[lang as 'es' | 'pt'] : op.hours}`,
+  closed: isWinter && /\bclosed in winter\b/i.test(op.hours),
   price: `€${op.adultEUR}` + (op.bikeEUR === undefined ? '' : ` (€${op.bikeEUR} ${lang === 'en' ? 'with bike' : lang === 'es' ? 'con bici' : 'com bicicleta'})`),
   booking: ol[op.booking] ?? op.booking,
   phone: op.phone,
   url: op.url,
-  notes: op.note ?? '—',
-}));
+  notes: op.note ?? '',
+})).sort((a, b) => Number(a.closed) - Number(b.closed));
 
 /** Cheapest published adult fare across the operators — never hardcode it. */
 const FROM_EUR = Math.min(...f.scheduledOperators.map((op) => op.adultEUR));
@@ -82,14 +87,18 @@ const C = {
     ctaBtn: 'Find a place to stay',
     overviewH: 'Status Overview',
     overview: [
-      ['Crossing:', `reduced service in winter. About 10 minutes, from €${FROM_EUR} per person one-way — fares differ by operator, see the table.`],
+      ['Crossing:', `reduced service in winter. About 10 minutes, from €${FROM_EUR} per person one-way — fares differ by operator, see the operators above.`],
       ['Old official ferry (Santa Rita de Cássia):', 'stopped 2020, will be dismantled. Not coming back.'],
       ['New municipal ferry:', 'announced by Câmara de Caminha with no confirmed launch date; do not count on it (~50–60 passengers, shallow draught). Not yet operating.'],
       ['Backup:', 'train Caminha → Valença + walk across the Tui bridge — always available.'],
     ],
     opsH: 'Who Is Crossing Right Now',
     opsCaption: 'Caminha to A Guarda operators and seasonal hours',
-    th: ['Operator', 'Schedule', 'Price', 'Booking', 'Notes'],
+    tz: 'Portuguese time · Spain +1 h',
+    closed: 'Closed',
+    call: 'Call',
+    board: ['Where to board', 'Boarding points in Caminha'],
+    detour: ['No boat?', 'Overland via Valença–Tui'],
     opsNote: 'Schedules flex with tide and weather; off-season (November–March) departures are far fewer and cancel more easily. Boats run on Portuguese time — Spain is one hour ahead on arrival.',
     logH: 'Latest Updates',
     chooseH: 'Water Taxi Now vs Waiting for the New Ferry',
@@ -118,14 +127,18 @@ const C = {
     ctaBtn: 'Ver alojamiento',
     overviewH: 'Resumen del estado',
     overview: [
-      ['El cruce:', `opera a diario, también los lunes. Unos 10 minutos, desde ${FROM_EUR} € por persona (ida) — las tarifas varían según el operador, mira la tabla.`],
+      ['El cruce:', `opera a diario, también los lunes. Unos 10 minutos, desde ${FROM_EUR} € por persona (ida) — las tarifas varían según el operador, mira los operadores arriba.`],
       ['Antiguo ferry oficial (Santa Rita de Cássia):', 'parado desde 2020, será desguazado. No vuelve.'],
       ['Nuevo ferry municipal:', 'anunciado sin fecha de inicio confirmada; no cuentes con él (~50–60 pasajeros, poco calado). Aún no opera.'],
       ['Alternativa:', 'tren Caminha → Valença y cruzar a pie el puente de Tui — siempre disponible.'],
     ],
     opsH: 'Quién cruza ahora mismo',
     opsCaption: 'Operadores del cruce Caminha–A Guarda y horarios por temporada',
-    th: ['Operador', 'Horario', 'Precio', 'Reserva', 'Notas'],
+    tz: 'Hora portuguesa · España +1 h',
+    closed: 'Cerrado',
+    call: 'Llamar',
+    board: ['Dónde embarcar', 'Puntos de embarque en Caminha'],
+    detour: ['¿Sin barco?', 'Por tierra vía Valença–Tui'],
     opsNote: 'Los horarios varían con la marea y el tiempo; fuera de temporada (noviembre–marzo) hay muchas menos salidas y se cancelan con más facilidad. Los barcos operan en hora portuguesa — España va una hora por delante a la llegada.',
     logH: 'Últimas actualizaciones',
     chooseH: 'Taxi-barco ahora o esperar al nuevo ferry',
@@ -154,14 +167,18 @@ const C = {
     ctaBtn: 'Ver onde ficar',
     overviewH: 'Resumo do estado',
     overview: [
-      ['A travessia:', `opera diariamente, incluindo às segundas. Cerca de 10 minutos, desde €${FROM_EUR} por pessoa (ida) — as tarifas variam consoante o operador, veja a tabela.`],
+      ['A travessia:', `opera diariamente, incluindo às segundas. Cerca de 10 minutos, desde €${FROM_EUR} por pessoa (ida) — as tarifas variam consoante o operador, veja os operadores acima.`],
       ['Antigo ferry oficial (Santa Rita de Cássia):', 'parado desde 2020, será desmantelado. Não regressa.'],
       ['Novo ferry municipal:', 'anunciado sem data confirmada de arranque; não conte com ele (~50–60 passageiros, calado reduzido). Ainda não opera.'],
       ['Alternativa:', 'comboio Caminha → Valença e atravessar a pé a ponte de Tui — sempre disponível.'],
     ],
     opsH: 'Quem atravessa neste momento',
     opsCaption: 'Operadores da travessia Caminha–A Guarda e horários sazonais',
-    th: ['Operador', 'Horário', 'Preço', 'Reserva', 'Notas'],
+    tz: 'Hora portuguesa · Espanha +1 h',
+    closed: 'Fechado',
+    call: 'Ligar',
+    board: ['Onde embarcar', 'Locais de embarque em Caminha'],
+    detour: ['Sem barco?', 'Por terra via Valença–Tui'],
     opsNote: 'Os horários variam com a maré e o tempo; fora de época (novembro–março) há muito menos partidas e cancelam-se com mais facilidade. Os barcos operam em hora portuguesa — a Espanha está uma hora à frente à chegada.',
     logH: 'Últimas atualizações',
     chooseH: 'Táxi fluvial agora ou esperar pelo novo ferry',
@@ -243,14 +260,14 @@ const FAQ = {
   ],
   es: [
     { q: '¿Está funcionando ahora el ferry de Caminha a A Guarda?', a: 'El antiguo ferry oficial no opera (parado en 2020, en desguace), pero el cruce sí funciona a diario con varios taxis-barco autorizados: Xacobeo Transfer con reserva online, nueve salidas en temporada y un horario de invierno de 08:00 a 09:00 (hora portuguesa, de noviembre a marzo), Taxi Mar Caminha desde el Bar do Ferry, Taxi Boat Peregrinos a demanda en temporada, de 06:00 a 17:00 (hora portuguesa), cerrado en invierno, y Popeye the Sailor Man (de temporada, aprox. de abril a mediados de octubre). La Câmara de Caminha ha anunciado un nuevo ferry municipal, sin fecha de inicio confirmada; no opera y no debes contar con él.' },
-    { q: '¿Cuánto cuesta?', a: `Desde ${FROM_EUR} € por persona (ida) con Taxi Mar Caminha; Xacobeo Transfer, el que se reserva online, cuesta 9 €. Consulta la tabla de operadores para las tarifas actuales.` },
+    { q: '¿Cuánto cuesta?', a: `Desde ${FROM_EUR} € por persona (ida) con Taxi Mar Caminha; Xacobeo Transfer, el que se reserva online, cuesta 9 €. Consulta los operadores de arriba para las tarifas actuales.` },
     { q: '¿Puedo cruzar con bicicleta?', a: 'Sí. La bicicleta cuesta 7 € con Taxi Mar Caminha y 10 € con Xacobeo Transfer, tarifa que ya incluye a la persona. La bicicleta eléctrica son 10 € con Taxi Mar.' },
     { q: '¿Hace falta reservar?', a: 'No es obligatorio, pero sí recomendable de abril a octubre — algunos barcos llevan solo unos seis pasajeros. Xacobeo Transfer vende billetes online y su reserva es flexible; Taxi Boat Peregrinos acepta reservas en el +351 913 254 110 o en el embarcadero.' },
     { q: '¿Y si el día que voy no cruza ningún barco?', a: 'Usa el desvío terrestre: tren de la línea CP do Minho de Caminha a Valença (~35 min, ~3,60 €) y luego cruza a pie el puente internacional Tui–Valença hacia España. Enlaza con el Camino Portugués Interior.' },
   ],
   pt: [
     { q: 'O ferry de Caminha para A Guarda está a funcionar agora?', a: 'O antigo ferry oficial não opera (parado em 2020, a ser desmantelado), mas a travessia funciona diariamente com vários táxis fluviais licenciados: Xacobeo Transfer com reserva online, nove partidas na época alta e um horário de inverno das 08:00 às 09:00 (hora portuguesa, de novembro a março), Taxi Mar Caminha a partir do Bar do Ferry, Taxi Boat Peregrinos a pedido na época de funcionamento, das 06:00 às 17:00 (hora portuguesa), encerrada no inverno, e Popeye the Sailor Man (sazonal, aprox. de abril a meados de outubro). A Câmara de Caminha anunciou um novo ferry municipal, sem data confirmada de arranque; não opera e não conte com ele.' },
-    { q: 'Quanto custa?', a: `Desde €${FROM_EUR} por pessoa (ida) com a Taxi Mar Caminha; o Xacobeo Transfer, o que se reserva online, custa €9. Consulte a tabela de operadores para as tarifas atuais.` },
+    { q: 'Quanto custa?', a: `Desde €${FROM_EUR} por pessoa (ida) com a Taxi Mar Caminha; o Xacobeo Transfer, o que se reserva online, custa €9. Consulte os operadores acima para as tarifas atuais.` },
     { q: 'Posso atravessar com bicicleta?', a: 'Sim. A bicicleta custa €7 na Taxi Mar Caminha e €10 no Xacobeo Transfer, tarifa que já inclui a pessoa. A bicicleta elétrica custa €10 na Taxi Mar.' },
     { q: 'É preciso reservar?', a: 'Não é obrigatório, mas é recomendável de abril a outubro — alguns barcos levam apenas cerca de seis passageiros. O Xacobeo Transfer vende bilhetes online e a reserva é flexível; a Taxi Boat Peregrinos aceita reservas pelo +351 913 254 110 ou no cais.' },
     { q: 'E se no meu dia nenhum barco atravessar?', a: 'Use a alternativa terrestre: comboio da Linha do Minho da CP de Caminha para Valença (~35 min, ~€3,60) e depois atravesse a pé a ponte internacional Tui–Valença para Espanha. Liga ao Caminho Português Interior.' },
@@ -258,6 +275,10 @@ const FAQ = {
 }[lang];
 
 const relHrefs = [ferryPath(lang), stagePath(lang, 'caminha-a-guarda'), hubPath(lang), caminhaStayPath(lang)];
+const crossingLinks = [
+  { href: ferryPath(lang), title: C.board[0], subtitle: C.board[1] },
+  { href: logisticsPath(lang, 'overland-detour'), title: C.detour[0], subtitle: C.detour[1] },
+];
 
 const graph = {
   '@context': 'https://schema.org',
@@ -319,9 +340,9 @@ const graph = {
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <nav aria-label={C.bcHere} class="mb-5">
         <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
-          <li><a href={`/${lang}/`} class="inline-flex min-h-6 min-w-6 items-center text-slate-300 hover:text-white no-underline hover:underline">{C.bcHome}</a></li>
+          <li><a href={`/${lang}/`} class="inline-flex min-h-11 min-w-11 items-center text-slate-300 hover:text-white no-underline hover:underline focus-visible:outline-earth-300">{C.bcHome}</a></li>
           <li aria-hidden="true" class="text-slate-600">›</li>
-          <li><a href={ferryPath(lang)} class="inline-flex min-h-6 min-w-6 items-center text-slate-300 hover:text-white no-underline hover:underline">{C.bcFerry}</a></li>
+          <li><a href={ferryPath(lang)} class="inline-flex min-h-11 min-w-11 items-center text-slate-300 hover:text-white no-underline hover:underline focus-visible:outline-earth-300">{C.bcFerry}</a></li>
           <li aria-hidden="true" class="text-slate-600">›</li>
           <li aria-current="page" class="text-slate-200 font-medium">{C.bcHere}</li>
         </ol>
@@ -345,7 +366,7 @@ const graph = {
         href={bookingSearch('Caminha, Portugal', `wtsg-ferrystatus-cta-${lang}`)}
         rel="sponsored nofollow noopener"
         target="_blank"
-        class="inline-flex items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white no-underline hover:bg-forest-800 transition-colors shrink-0"
+        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white no-underline hover:bg-forest-800 hover:text-white transition-colors shrink-0"
       >
         {C.ctaBtn}
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -355,39 +376,58 @@ const graph = {
 
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
 
-    <!-- Operators table -->
-    <section id="operators">
-      <h2 class="text-2xl font-bold text-forest-900 mb-4 tracking-tight">{C.opsH}</h2>
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-        <table class="w-full text-sm">
-          <caption class="sr-only">{C.opsCaption}</caption>
-          <thead>
-            <tr class="bg-forest-900 text-white">
-              {C.th.map((h) => (
-                <th scope="col" class="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {operators.map((row, i) => (
-              <tr class={i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
-                <td class="px-5 py-3 font-medium text-slate-800">
-                  {row.url ? <a href={row.url} rel="noopener" target="_blank" class="text-forest-700 hover:underline no-underline font-semibold">{row.name}</a> : row.name}
-                </td>
-                <td class="px-5 py-3 text-slate-700">{row.schedule}</td>
-                <td class="px-5 py-3 font-mono font-bold text-forest-700">{row.price}</td>
-                <td class="px-5 py-3 text-slate-600 text-xs">
-                  {row.booking}
-                  {row.phone && <a href={`tel:${row.phone}`} class="block text-forest-700 font-semibold no-underline hover:underline mt-0.5">{row.phone}</a>}
-                </td>
-                <td class="px-5 py-3 text-slate-600 text-xs">{row.notes}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div>
+      <section id="operators" aria-labelledby="operators-heading" aria-describedby="operators-caption" class="rounded-2xl bg-forest-900 p-5 text-white sm:p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-earth-300">{C.tz}</p>
+        <h2 id="operators-heading" class="mt-1 mb-4 text-2xl font-bold tracking-tight text-white">{C.opsH}</h2>
+        <p id="operators-caption" class="sr-only">{C.opsCaption}</p>
+        <ul class="divide-y divide-white/15">
+          {operators.map((row, i) => (
+            <li class:list={['py-4 first:pt-0 last:pb-0', { 'opacity-85': row.closed }]}>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="flex min-w-0 flex-wrap items-center gap-x-2 text-[17px] font-bold text-white">
+                  {row.url ? (
+                    <a href={row.url} rel="noopener" target="_blank" class="inline-flex min-h-11 min-w-11 items-center text-earth-200 no-underline hover:text-white hover:underline focus-visible:outline-earth-300">{row.name}</a>
+                  ) : row.name}
+                  {row.closed && <span class="rounded-full bg-earth-300 px-2 py-1 text-xs text-forest-950">{C.closed}</span>}
+                </h3>
+                <p class="tabular max-w-[45%] self-center text-right text-sm font-bold text-earth-300">{row.price}</p>
+              </div>
+              <p class="mt-1 text-slate-300">{row.schedule}</p>
+              <p class="mt-2 text-sm text-slate-300">{row.booking}</p>
+              {row.notes && (
+                <details class="mt-2 text-sm text-slate-300">
+                  <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-earth-200">{lang === 'en' ? 'More details' : lang === 'es' ? 'Más detalles' : 'Mais detalhes'}</summary>
+                  <p lang={lang === 'en' ? undefined : 'en'} class="mt-1">{row.notes}</p>
+                </details>
+              )}
+              {row.phone && (
+                <a
+                  href={`tel:${row.phone}`}
+                  class:list={[
+                    'tabular mt-3 flex min-h-12 w-full items-center justify-center rounded-full px-3 py-2 text-center text-sm font-bold no-underline hover:underline focus-visible:outline-earth-300',
+                    i === 0
+                      ? 'bg-earth-300 text-forest-950 hover:text-forest-950'
+                      : 'border-2 border-earth-300 text-earth-300 hover:text-earth-200',
+                  ]}
+                >
+                  {C.call} {row.phone}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <p class="mt-3 text-sm text-slate-600">{C.opsNote}</p>
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        {crossingLinks.map(({ href, title, subtitle }) => (
+          <a href={href} class="min-h-11 rounded-2xl border border-slate-200 bg-white p-4 text-forest-900 no-underline hover:text-forest-900 hover:underline">
+            <span class="block font-bold">{title}</span>
+            <span class="mt-1 block text-sm text-slate-600">{subtitle}</span>
+          </a>
+        ))}
       </div>
-      <p class="mt-3 text-xs text-slate-500">{C.opsNote}</p>
-    </section>
+    </div>
 
     <!-- Status overview -->
     <section>
@@ -454,7 +494,7 @@ const graph = {
       <h2 class="text-2xl font-bold text-forest-900 mb-5 tracking-tight">{C.faqH}</h2>
       <div class="space-y-3">
         {FAQ.map((item) => (
-          <details class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <details class="bg-white border border-slate-200 rounded-2xl shadow-sm">
             <summary class="px-6 py-4 font-semibold text-forest-900 cursor-pointer">{item.q}</summary>
             <div class="px-6 pb-5 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">{item.a}</div>
           </details>
@@ -467,7 +507,7 @@ const graph = {
       <h2 class="text-base font-bold text-forest-900 mb-3">{C.relH}</h2>
       <ul class="space-y-2 text-sm">
         {C.rel.map((label, i) => (
-          <li><a href={relHrefs[i]} class="text-forest-700 hover:underline no-underline font-medium">{label}</a></li>
+          <li><a href={relHrefs[i]} class="inline-flex min-h-11 min-w-11 items-center py-1 text-forest-700 hover:underline no-underline font-medium">{label}</a></li>
         ))}
       </ul>
     </section>

@@ -135,7 +135,7 @@ caminha-a-guarda:
       # announcement (Oct 2026: 2026 season ended 15 Oct, reopens in April). Re-check the pattern each autumn.
       seasonNotice:
         heading: "Popeye the Sailor Man is a seasonal operator (roughly April to mid-October)"
-        body: "Popeye does not cross in winter: its 2026 season ended on 15 October and its online booking site closed with it. Booking sites that stay open can sell tickets for next spring's dates, and some travellers have bought those by mistake expecting to cross now. A ticket for a date when Popeye is closed is not valid for a crossing today. The operator can refund it, but only without the bank's international transfer fees, which are deducted. Check the dates before you pay. In winter, confirm which operators are crossing in the table below."
+        body: "Popeye does not cross in winter: its 2026 season ended on 15 October and its online booking site closed with it. Booking sites that stay open can sell tickets for next spring's dates, and some travellers have bought those by mistake expecting to cross now. A ticket for a date when Popeye is closed is not valid for a crossing today. The operator can refund it, but only without the bank's international transfer fees, which are deducted. Check the dates before you pay. In winter, confirm which operators are crossing in the operators list above."
       breadcrumb:
         - { name: Home, item: "/en/" }
         - { name: Caminha Guide, item: "/en/caminha-guide/" }
@@ -201,7 +201,7 @@ caminha-a-guarda:
       metaDescription: "Travesía en taxi-barco desde 6 € en unos 10 minutos. Compara operadores, tarifas y reservas, con alternativa en tren si no hay barcos."
       seasonNotice:
         heading: "Popeye the Sailor Man es un operador de temporada (aprox. de abril a mediados de octubre)"
-        body: "Popeye no cruza en invierno: su temporada 2026 terminó el 15 de octubre y su web de reservas se cerró con ella. Las webs de reserva que siguen abiertas pueden vender billetes para las fechas de la próxima primavera, y algunos viajeros los han comprado por error pensando cruzar ahora. Un billete para una fecha en la que Popeye está cerrado no sirve para cruzar hoy. El operador puede reembolsarlo, pero sin las comisiones bancarias de la transferencia internacional, que se descuentan. Comprueba las fechas antes de pagar. En invierno, confirma qué operadores cruzan en la tabla de abajo."
+        body: "Popeye no cruza en invierno: su temporada 2026 terminó el 15 de octubre y su web de reservas se cerró con ella. Las webs de reserva que siguen abiertas pueden vender billetes para las fechas de la próxima primavera, y algunos viajeros los han comprado por error pensando cruzar ahora. Un billete para una fecha en la que Popeye está cerrado no sirve para cruzar hoy. El operador puede reembolsarlo, pero sin las comisiones bancarias de la transferencia internacional, que se descuentan. Comprueba las fechas antes de pagar. En invierno, confirma qué operadores cruzan en la lista de operadores de arriba."
       breadcrumb:
         - { name: Inicio, item: "/es/" }
         - { name: Ferry y Logística, item: "/es/caminha/ferry-y-logistica/" }
@@ -266,7 +266,7 @@ caminha-a-guarda:
       metaDescription: "Travessia de táxi fluvial desde €6 em cerca de 10 minutos. Compare operadores, tarifas e reservas, com alternativa de comboio se não houver barcos."
       seasonNotice:
         heading: "Popeye the Sailor Man é um operador sazonal (aprox. de abril a meados de outubro)"
-        body: "O Popeye não atravessa no inverno: a época de 2026 terminou a 15 de outubro e o site de reservas fechou com ela. Sites de reserva que continuam abertos podem vender bilhetes para as datas da próxima primavera, e alguns viajantes compraram-nos por engano a pensar atravessar agora. Um bilhete para uma data em que o Popeye está fechado não é válido para atravessar hoje. O operador pode reembolsar, mas sem as taxas bancárias da transferência internacional, que são descontadas. Confirme as datas antes de pagar. No inverno, confirme na tabela abaixo que operadores estão a atravessar."
+        body: "O Popeye não atravessa no inverno: a época de 2026 terminou a 15 de outubro e o site de reservas fechou com ela. Sites de reserva que continuam abertos podem vender bilhetes para as datas da próxima primavera, e alguns viajantes compraram-nos por engano a pensar atravessar agora. Um bilhete para uma data em que o Popeye está fechado não é válido para atravessar hoje. O operador pode reembolsar, mas sem as taxas bancárias da transferência internacional, que são descontadas. Confirme as datas antes de pagar. No inverno, confirme na lista de operadores acima que operadores estão a atravessar."
       breadcrumb:
         - { name: Início, item: "/pt/" }
         - { name: Ferry e Logística, item: "/pt/caminha/ferry-e-logistica/" }

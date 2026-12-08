@@ -228,8 +228,8 @@ const LOCALE = { en: 'en-GB', es: 'es-ES', pt: 'pt-PT' }[lang];
       html += '<ol class="space-y-3">';
       rows.forEach(function (r, i) {
         var badge = r.late
-          ? '<span class="inline-block rounded-full bg-red-100 border border-red-200 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-red-800">' + esc(S.overdue) + '</span>'
-          : '<span class="inline-block rounded-full bg-white border border-forest-200 px-2 py-0.5 text-[11px] font-bold text-forest-800">' + esc(S.byDate.replace('{date}', fmt(r.due))) + '</span>';
+          ? '<span class="inline-block rounded-full bg-red-100 border border-red-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-red-800">' + esc(S.overdue) + '</span>'
+          : '<span class="inline-block rounded-full bg-white border border-forest-200 px-2 py-0.5 text-xs font-bold text-forest-800">' + esc(S.byDate.replace('{date}', fmt(r.due))) + '</span>';
         html +=
           '<li class="flex gap-3">' +
           '<span class="flex-none mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-forest-700 text-xs font-bold text-white">' + (i + 1) + '</span>' +
@@ -248,7 +248,7 @@ const LOCALE = { en: 'en-GB', es: 'es-ES', pt: 'pt-PT' }[lang];
         '</div>';
 
       html += '<p class="text-xs text-slate-600 mt-3">' + esc(S.note) + '</p>';
-      html += '<p class="text-[11px] text-slate-600 mt-2">' + esc(S.save) + '</p>';
+      html += '<p class="text-xs text-slate-600 mt-2">' + esc(S.save) + '</p>';
       html += '</div>';
       out.innerHTML = html;
 
