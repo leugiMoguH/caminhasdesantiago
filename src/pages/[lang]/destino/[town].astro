@@ -198,27 +198,27 @@ const essentials = essentialNav(lang);
 <MainLayout title={t.metaTitle} description={t.metaDescription} lang={lang} schemaType="none" i18nUrls={i18nUrls}>
   <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
 
-  <div class="bg-gradient-to-br from-forest-800 to-forest-950 text-white">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+  <div class="bg-white border-b border-slate-200">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <nav aria-label="Breadcrumb" class="mb-5">
-        <ol class="flex flex-wrap items-center gap-2 text-sm text-forest-100">
-          <li><a href={`/${lang}/`} class="text-slate-300 hover:text-white no-underline hover:underline">{ui.home}</a></li>
-          <li aria-hidden="true" class="text-forest-600">›</li>
-          <li><a href={hub} class="text-slate-300 hover:text-white no-underline hover:underline">{ui.routeHub}</a></li>
-          <li aria-hidden="true" class="text-forest-600">›</li>
-          <li aria-current="page" class="text-white font-medium">{data.name}</li>
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <li><a href={`/${lang}/`} class="inline-flex min-h-6 items-center text-slate-600 hover:text-forest-800 no-underline hover:underline">{ui.home}</a></li>
+          <li aria-hidden="true" class="text-slate-400">›</li>
+          <li><a href={hub} class="inline-flex min-h-6 items-center text-slate-600 hover:text-forest-800 no-underline hover:underline">{ui.routeHub}</a></li>
+          <li aria-hidden="true" class="text-slate-400">›</li>
+          <li aria-current="page" class="text-slate-700 font-medium">{data.name}</li>
         </ol>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight text-white">{t.h1}</h1>
-      <p class="text-forest-100 text-base leading-relaxed max-w-2xl">{t.lead}</p>
-      <TrustBadge lang={lang} variant="dark" class="mt-5" />
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight text-forest-900">{t.h1}</h1>
+      <p class="text-slate-700 leading-relaxed max-w-2xl">{t.lead}</p>
+      <TrustBadge lang={lang} class="mt-5" />
       <!-- Primary CTA (after intro) — accommodation is the priority intent for a town page -->
       <div data-aff-pos="intro" class="mt-6">
         <a
           href={heroStayHref}
           rel="nofollow noopener noreferrer sponsored"
           target="_blank"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-earth-500 to-earth-600 px-5 py-3 text-sm font-bold text-white no-underline shadow-md transition-all hover:from-earth-600 hover:to-earth-700"
+          class="inline-flex items-center justify-center gap-2 min-h-12 rounded-full bg-forest-600 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-forest-700 hover:text-white"
         >
           {heroCta[lang]}
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -282,7 +282,7 @@ const essentials = essentialNav(lang);
         href={bookingSearch(data.name, `wtsg-town-${lang}-${slug}`)}
         rel="nofollow noopener noreferrer sponsored"
         target="_blank"
-        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-earth-500 to-earth-600 px-5 py-3 text-sm font-bold text-white no-underline shadow-md transition-all hover:from-earth-600 hover:to-earth-700"
+        class="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 rounded-full bg-forest-600 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-forest-700 hover:text-white"
       >
         {ui.privateRoomCta}
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -394,19 +394,19 @@ const essentials = essentialNav(lang);
     )}
 
     <!-- Closing CTA (end of page) — accommodation, the priority booking intent -->
-    <aside data-aff-pos="end" class="bg-forest-800 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+    <aside data-aff-pos="end" class="bg-forest-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center gap-4">
       <p class="flex-1 text-sm text-forest-50 leading-relaxed font-medium">{endCtaLead[lang]}</p>
       <a
         href={endStayHref}
         rel="nofollow noopener noreferrer sponsored"
         target="_blank"
-        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-earth-500 to-earth-600 px-5 py-3 text-sm font-bold text-white no-underline shadow-md transition-all hover:from-earth-600 hover:to-earth-700"
+        class="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 rounded-full bg-earth-300 px-6 py-3 text-sm font-bold text-forest-950 no-underline transition-colors hover:bg-earth-200 hover:text-forest-950"
       >
         {checkLabel[lang]}
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
       </a>
     </aside>
 
-    <p class="text-xs text-slate-500">{ui.sourcesNote}: {data.sources.join(' · ')}</p>
+    <p class="text-xs text-slate-600 break-words">{ui.sourcesNote}: {data.sources.join(' · ')}</p>
   </div>
 </MainLayout>
