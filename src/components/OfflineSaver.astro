@@ -39,6 +39,7 @@ const URLS = [
   plannerPath(lang),
   guidePath(lang),
   ferryPath(lang),
+  `/${lang}/caminha-ferry-status/`,
   ...stages.map((s) => stagePath(lang, s.id)),
   ...towns.map((t) => townPath(lang, t.id)),
   ...logistics.map((l) => logisticsPath(lang, l.id)),
