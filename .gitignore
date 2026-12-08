@@ -41,3 +41,7 @@ docs/*.pdf
 # Personal/financial notes dropped into docs/ — internal only, never committed.
 docs/*fiscal*
 docs/*Análise fiscal*
+
+# playwright
+test-results/
+playwright-report/

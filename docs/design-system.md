@@ -53,3 +53,4 @@ Rules:
 2. No horizontal overflow at 320, 390 and 1280 px in EN, ES and PT (ES/PT strings are longer).
 3. Lighthouse mobile: accessibility 100, performance ≥ 95 locally.
 4. Every internal link resolves and every JSON-LD block parses.
+5. `npm run test:visual` passes (8 templates × EN/ES/PT mobile + EN desktop, overflow check included). After an intended visual change: `npm run test:visual:update` and review the new PNGs.
