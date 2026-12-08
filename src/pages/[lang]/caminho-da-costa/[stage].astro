@@ -24,6 +24,7 @@ import marginalPhoto from '../../../assets/photos/caminha-marginal-passadico.jpg
 import { stagePhoto, creditLabel } from '../../../lib/commonsPhotos';
 import { warnIfStale, freshnessLabel } from '../../../lib/freshness';
 import { bookingSearch } from '../../../lib/booking';
+import { getEntry } from 'astro:content';
 
 type Link = { url: string; label: string };
 
@@ -125,46 +126,74 @@ const stayHref = bookingSearch(`${data.to}`, `wtsg-stage-${lang}-${slug}`);
 // route-stage authority and avoids competing with it for the same crossing queries.
 const isCrossingStage = slug === 'caminha-a-guarda';
 const placePhoto = stagePhoto(slug);
-const ferryAuthority = {
-  en: { lead: 'This page is the route-stage overview.', cta: 'For the full ferry timetable, live operators, prices and booking, see the', link: 'Caminha–A Guarda Ferry & Logistics guide' },
-  es: { lead: 'Esta página es el resumen de la etapa.', cta: 'Para el horario completo del ferry, operadores, precios y reservas, consulta la', link: 'guía Ferry y Logística Caminha–A Guarda' },
-  pt: { lead: 'Esta página é o resumo da etapa.', cta: 'Para o horário completo do ferry, operadores, preços e reservas, consulte o', link: 'guia Ferry e Logística Caminha–A Guarda' },
+// Redesign wave 3: stage order, prev/next, crossing summary.
+const allStages = (await getCollection('stages', (e) => e.data.sourceVerified && e.data.route === data.route)).sort((a, b) => a.data.order - b.data.order);
+const prevStage = allStages.find((e) => e.id === data.prevSlug);
+const nextStage = allStages.find((e) => e.id === data.nextSlug);
+const kmText = (n: number) => (lang === 'en' ? String(n) : String(n).replace('.', ',')) + ' km';
+const W3 = {
+  en: { of: 'of', stage: 'Stage', boat: 'Boat', required: 'required', onPage: 'On this page', faq: 'FAQ', crossing: 'Crossing · today · Portuguese time', closed: 'Closed', fullStatus: 'Full status and phone numbers →' },
+  es: { of: 'de', stage: 'Etapa', boat: 'Barco', required: 'obligatorio', onPage: 'En esta página', faq: 'Preguntas', crossing: 'Cruce · hoy · hora portuguesa', closed: 'Cerrado', fullStatus: 'Estado completo y teléfonos →' },
+  pt: { of: 'de', stage: 'Etapa', boat: 'Barco', required: 'obrigatório', onPage: 'Nesta página', faq: 'Perguntas', crossing: 'Travessia · hoje · hora portuguesa', closed: 'Fechado', fullStatus: 'Estado completo e telefones →' },
 }[lang];
+const crossingOps = isCrossingStage
+  ? (await (async () => {
+      const { data: fy } = (await getEntry('crossing', 'caminha-a-guarda'))!;
+      const m = Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Lisbon' }).format(new Date()));
+      const winter = [11, 12, 1, 2].includes(m);
+      return fy.scheduledOperators
+        .map((o) => ({ name: o.name, closed: winter && /\bclosed in winter\b/i.test(o.hours), hours: lang !== 'en' && o.hoursI18n ? o.hoursI18n[lang as 'es' | 'pt'] : o.hours }))
+        .sort((a, b) => Number(a.closed) - Number(b.closed));
+    })())
+  : [];
+
 ---
 
 <MainLayout title={t.metaTitle} description={t.metaDescription} lang={lang} schemaType="none" i18nUrls={i18nUrls}>
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 
   <!-- Hero -->
-  <div class="bg-gradient-to-br from-slate-800 via-slate-800 to-forest-950 text-white">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+  <div class="bg-white border-b border-slate-200">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <nav aria-label="Breadcrumb" class="mb-5">
-        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
-          <li><a href={`/${lang}/`} class="text-slate-300 hover:text-white no-underline hover:underline">{ui.home}</a></li>
-          <li aria-hidden="true" class="text-slate-600">›</li>
-          <li><a href={hub} class="text-slate-300 hover:text-white no-underline hover:underline">{ui.routeHub}</a></li>
-          <li aria-hidden="true" class="text-slate-600">›</li>
-          <li aria-current="page" class="text-slate-200 font-medium">{t.h1}</li>
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <li><a href={`/${lang}/`} class="inline-flex min-h-6 items-center text-slate-600 hover:text-forest-800 no-underline hover:underline">{ui.home}</a></li>
+          <li aria-hidden="true" class="text-slate-400">›</li>
+          <li><a href={hub} class="inline-flex min-h-6 items-center text-slate-600 hover:text-forest-800 no-underline hover:underline">{ui.routeHub}</a></li>
+          <li aria-hidden="true" class="text-slate-400">›</li>
+          <li aria-current="page" class="text-slate-700 font-medium">{W3.stage} {data.order} {W3.of} {allStages.length}</li>
         </ol>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight text-white">{t.h1}</h1>
-      <p class="text-slate-300 text-base leading-relaxed max-w-2xl">{t.lead}</p>
-      <div class="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-4 text-center">
-          <div class="text-lg font-bold">{data.distanceKm} km</div>
-          <div class="text-xs text-slate-400 mt-0.5">{ui.distance}</div>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight text-forest-900">{t.h1}</h1>
+      <p class="text-slate-700 leading-relaxed max-w-2xl">{t.lead}</p>
+      <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+          <div class="tabular text-lg font-bold text-forest-900">{kmText(data.distanceKm)}</div>
+          <div class="text-xs text-slate-600 mt-0.5">{ui.distance}</div>
         </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-4 text-center">
-          <div class="text-lg font-bold">{ui.difficultyLabel[data.difficulty as 'easy' | 'moderate' | 'hard']}</div>
-          <div class="text-xs text-slate-400 mt-0.5">{ui.difficulty}</div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+          <div class="text-lg font-bold text-forest-700">{ui.difficultyLabel[data.difficulty as 'easy' | 'moderate' | 'hard']}</div>
+          <div class="text-xs text-slate-600 mt-0.5">{ui.difficulty}</div>
         </div>
         {data.ascentM && (
-          <div class="bg-white/10 border border-white/10 rounded-2xl p-4 text-center">
-            <div class="text-lg font-bold">~{data.ascentM} m</div>
-            <div class="text-xs text-slate-400 mt-0.5">↑</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+            <div class="tabular text-lg font-bold text-forest-900">~{data.ascentM} m</div>
+            <div class="text-xs text-slate-600 mt-0.5">↑</div>
+          </div>
+        )}
+        {isCrossingStage && !data.ascentM && (
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+            <div class="text-lg font-bold text-earth-600">{W3.boat}</div>
+            <div class="text-xs text-slate-600 mt-0.5">{W3.required}</div>
           </div>
         )}
       </div>
+      <nav aria-label={W3.onPage} class="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1">
+        {t.sections.map((s: { heading: string }, i: number) => (
+          <a href={`#sec-${i}`} class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-sm text-forest-900 no-underline hover:border-forest-600">{s.heading}</a>
+        ))}
+        <a href="#faq" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-sm text-forest-900 no-underline hover:border-forest-600">{W3.faq}</a>
+      </nav>
     </div>
   </div>
 
@@ -210,30 +239,30 @@ const ferryAuthority = {
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
     <!-- Terrain -->
     <section>
-      <p class="text-slate-700 text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-5">{data.terrain}</p>
+      <p lang={lang === 'en' ? undefined : 'en'} class="text-slate-700 text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-5">{data.terrain}</p>
     </section>
 
     <!-- Route map + GPX/elevation resources -->
     <StageMap slug={slug} lang={lang} />
 
     {isCrossingStage && (
-      <aside class="bg-earth-50 border border-earth-200 rounded-2xl p-5 flex gap-4 shadow-sm">
-        <div class="shrink-0 flex h-10 w-10 items-center justify-center rounded-xl bg-earth-100 border border-earth-200">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-earth-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-          </svg>
-        </div>
-        <p class="text-sm text-slate-700 leading-relaxed">
-          <strong class="text-forest-900">{ferryAuthority.lead}</strong>{' '}
-          {ferryAuthority.cta}{' '}
-          <a href={ferry} class="text-forest-700 font-semibold hover:underline no-underline">{ferryAuthority.link} →</a>
-        </p>
-      </aside>
+      <a href={ferry} class="flex flex-col gap-2 rounded-2xl bg-forest-900 p-5 text-white no-underline hover:text-white">
+        <span class="text-xs font-bold uppercase tracking-wider text-earth-300">{W3.crossing}</span>
+        <ul class="flex flex-col">
+          {crossingOps.map((o) => (
+            <li class:list={['border-t border-white/15 py-2', { 'opacity-85': o.closed }]}>
+              <span class="flex flex-wrap items-center justify-between gap-2"><b>{o.name}</b>{o.closed && <span class="rounded-full bg-earth-300 px-2 py-0.5 text-xs font-bold text-forest-950">{W3.closed}</span>}</span>
+              <span class="block text-sm text-slate-300">{o.hours}</span>
+            </li>
+          ))}
+        </ul>
+        <span class="font-bold text-earth-300">{W3.fullStatus}</span>
+      </a>
     )}
 
     <!-- Sections -->
-    {t.sections.map((s: { heading: string; body: string }) => (
-      <section>
+    {t.sections.map((s: { heading: string; body: string }, i: number) => (
+      <section id={`sec-${i}`} class="scroll-mt-24">
         <h2 class="text-2xl font-bold text-forest-900 mb-3 tracking-tight">{s.heading}</h2>
         <p class="text-slate-700 leading-relaxed">{s.body}</p>
       </section>
@@ -272,6 +301,17 @@ const ferryAuthority = {
     )}
 
     <!-- Related links -->
+    {(prevStage || nextStage) && (
+      <nav aria-label={W3.stage} class="grid grid-cols-2 gap-3">
+        {prevStage ? (
+          <a href={`/${lang}/caminho-da-costa/${prevStage.id}/`} class="flex flex-col gap-0.5 rounded-2xl border border-slate-200 bg-white p-4 text-forest-900 no-underline hover:border-forest-600"><span class="text-xs text-slate-600">← {W3.stage} {prevStage.data.order}</span><b>{prevStage.data.from} → {prevStage.data.to}</b></a>
+        ) : <span />}
+        {nextStage && (
+          <a href={`/${lang}/caminho-da-costa/${nextStage.id}/`} class="flex flex-col gap-0.5 rounded-2xl border border-slate-200 bg-white p-4 text-right text-forest-900 no-underline hover:border-forest-600"><span class="text-xs text-slate-600">{W3.stage} {nextStage.data.order} →</span><b>{nextStage.data.from} → {nextStage.data.to}</b></a>
+        )}
+      </nav>
+    )}
+
     <section class="bg-forest-50 border border-forest-200 rounded-2xl p-6">
       <h2 class="text-base font-bold text-forest-900 mb-3">{ui.relatedLinks}</h2>
       <ul class="space-y-2 text-sm">
@@ -294,7 +334,7 @@ const ferryAuthority = {
 
     <!-- FAQ -->
     {t.faq.length > 0 && (
-      <section>
+      <section id="faq" class="scroll-mt-24">
         <h2 class="text-2xl font-bold text-forest-900 mb-5 tracking-tight">{ui.faqHeading}</h2>
         <div class="space-y-3">
           {t.faq.map((f: { q: string; a: string }) => (
