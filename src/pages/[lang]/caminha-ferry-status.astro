@@ -448,7 +448,7 @@ const graph = {
 
     <EmailSignup lang={lang} />
 
-    <section class="my-8" aria-labelledby="embed-heading">
+    <section class="my-8 [content-visibility:auto] [contain-intrinsic-size:auto_500px]" aria-labelledby="embed-heading">
       <h2 id="embed-heading" class="text-xl font-bold text-forest-900 mb-2">{embed.heading}</h2>
       <p id="embed-description" class="mb-3 text-sm text-slate-700">{embed.description}</p>
       <textarea
@@ -461,7 +461,7 @@ const graph = {
     </section>
 
     <!-- Changelog -->
-    <section id="updates">
+    <section id="updates" class="[content-visibility:auto] [contain-intrinsic-size:auto_500px]">
       <h2 class="text-2xl font-bold text-forest-900 mb-4 tracking-tight">{C.logH}</h2>
       <ol class="relative border-l-2 border-forest-200 ml-2 space-y-6">
         {CHANGELOG.map((c) => (
@@ -475,7 +475,7 @@ const graph = {
     </section>
 
     <!-- How to choose -->
-    <section>
+    <section class="[content-visibility:auto] [contain-intrinsic-size:auto_500px]">
       <h2 class="text-2xl font-bold text-forest-900 mb-3 tracking-tight">{C.chooseH}</h2>
       <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700">
         <div class="bg-forest-50 border border-forest-200 rounded-2xl p-5">
@@ -490,7 +490,7 @@ const graph = {
     </section>
 
     <!-- FAQ -->
-    <section id="faq">
+    <section id="faq" class="[content-visibility:auto] [contain-intrinsic-size:auto_500px]">
       <h2 class="text-2xl font-bold text-forest-900 mb-5 tracking-tight">{C.faqH}</h2>
       <div class="space-y-3">
         {FAQ.map((item) => (
