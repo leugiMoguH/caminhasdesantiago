@@ -189,3 +189,10 @@
     overflow: hidden;
   }
 }
+
+/* Print: content only — site chrome, consent banner and affiliate CTAs add pages without value on paper. */
+@media print {
+  header:not(main header), footer:not(main footer), #cookie-consent, [data-aff-pos] { display: none !important; }
+  body { font-size: 11pt; background: #fff; }
+  section, aside, figure { break-inside: avoid-page; }
+}

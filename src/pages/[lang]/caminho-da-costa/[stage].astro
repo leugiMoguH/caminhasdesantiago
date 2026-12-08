@@ -188,7 +188,7 @@ const crossingOps = isCrossingStage
           </div>
         )}
       </div>
-      <nav aria-label={W3.onPage} class="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1">
+      <nav aria-label={W3.onPage} class="print:hidden -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1">
         {t.sections.map((s: { heading: string }, i: number) => (
           <a href={`#sec-${i}`} class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-sm text-forest-900 no-underline hover:border-forest-600">{s.heading}</a>
         ))}
@@ -198,7 +198,7 @@ const crossingOps = isCrossingStage
   </div>
 
   <!-- Booking CTA (above the fold) -->
-  <div class="bg-forest-50 border-b border-forest-100">
+  <div class="bg-forest-50 border-b border-forest-100 print:hidden">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
       <p class="text-sm text-slate-700 flex-1 font-medium">{stayCta[lang]}</p>
       <a
