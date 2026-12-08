@@ -1,0 +1,151 @@
+---
+/**
+ * Home page body (redesign wave 2, approved mock-up "Início").
+ * Facts come from the content collections: stage list/distances from
+ * `stages`, crossing operators from `crossing/caminha-a-guarda`.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import hero from '../assets/photos/caminha-marginal-rio-minho.jpg';
+import { stagePath, hubPath, logisticsPath, caminhaStayPath, type Lang } from '../lib/clusterRoutes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const stages = (await getCollection('stages', (e) => e.data.sourceVerified && e.data.route === 'coastal'))
+  .sort((a, b) => a.data.order - b.data.order);
+const totalKm = Math.round(stages.reduce((sum, s) => sum + s.data.distanceKm, 0));
+const { data: ferry } = (await getEntry('crossing', 'caminha-a-guarda'))!;
+// Same build-time winter rule as the ferry status page (closed in winter = Nov–Feb).
+const month = Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Lisbon' }).format(new Date()));
+const winter = [11, 12, 1, 2].includes(month);
+const ops = ferry.scheduledOperators
+  .map((o) => ({
+    ...o,
+    closed: winter && /\bclosed in winter\b/i.test(o.hours),
+    hoursText: lang !== 'en' && o.hoursI18n ? o.hoursI18n[lang as 'es' | 'pt'] : o.hours,
+  }))
+  .sort((a, b) => Number(a.closed) - Number(b.closed));
+const CLOSED = { en: 'Closed', es: 'Cerrado', pt: 'Fechado' }[lang];
+const minFare = Math.min(...ops.map((o) => o.adultEUR));
+const verified = new Date(ferry.lastVerified).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'short' });
+
+const km = (n: number) => (lang === 'en' ? n.toFixed(1) : n.toFixed(1).replace('.', ',')) + ' km';
+const eur = (n: number) => (lang === 'es' ? `${n} €` : `€${n}`);
+
+const EAT: Record<Lang, string> = { en: '/en/caminha/where-to-eat/', es: '/es/caminha/donde-comer/', pt: '/pt/caminha/onde-comer/' };
+const T = {
+  en: {
+    kicker: 'Portuguese Coastal Camino · Porto → Santiago',
+    h1: 'The Coastal Camino, verified locally',
+    lead: `${stages.length} stages, ${totalKm} km, and the Minho river crossing explained as it is today: who crosses, when and for how much.`,
+    ctaFerry: 'Cross the Minho today', ctaStages: `See the ${stages.length} stages`,
+    ferryLabel: 'Crossing · today', ferryVerified: `verified ${verified}`,
+    ferryLine: `${ops.length} licensed water-taxi operators · from ${eur(minFare)}`,
+    ferryCta: 'Times, operators and phone numbers →',
+    xKicker: 'Holy Year', xH: 'Xacobeo 2027: book earlier',
+    xP: 'The Holy Door opens on 31 December 2026. When to book, month by month, and what changes on the Coastal route.',
+    xCta: 'Plan your Camino in 2027 →',
+    stagesH: 'The stages', boat: 'boat', allStages: 'All stages and where to sleep →',
+    links: [['Sleep in Caminha', 'Albergues and rooms'], ['Eat in Caminha', 'Pilgrim menus'], ['Porto → Caminha', 'Train and bus'], ['Plan your days', 'Itinerary planner']],
+    trustH: 'How we verify:', trust: 'every timetable and price carries a date and a source; we contact the operators and fix errors the same day. Independent guide, not affiliated with any operator.',
+  },
+  es: {
+    kicker: 'Camino Portugués de la Costa · Oporto → Santiago',
+    h1: 'El Camino de la Costa, verificado sobre el terreno',
+    lead: `${stages.length} etapas, ${totalKm} km, y el cruce del Miño explicado como está hoy: quién cruza, a qué hora y por cuánto.`,
+    ctaFerry: 'Cruzar el Miño hoy', ctaStages: `Ver las ${stages.length} etapas`,
+    ferryLabel: 'Cruce · hoy', ferryVerified: `verificado ${verified}`,
+    ferryLine: `${ops.length} taxis fluviales con licencia · desde ${eur(minFare)}`,
+    ferryCta: 'Horarios, operadores y teléfonos →',
+    xKicker: 'Año Santo', xH: 'Xacobeo 2027: reserva antes',
+    xP: 'La Puerta Santa se abre el 31 de diciembre de 2026. Cuándo reservar, mes a mes, y qué cambia en la Costa.',
+    xCta: 'Preparar el Camino en 2027 →',
+    stagesH: 'Las etapas', boat: 'barco', allStages: 'Todas las etapas y dónde dormir →',
+    links: [['Dormir en Caminha', 'Albergues y habitaciones'], ['Comer en Caminha', 'Menús del peregrino'], ['Oporto → Caminha', 'Tren y autobús'], ['Planificar días', 'Planificador']],
+    trustH: 'Cómo verificamos:', trust: 'cada horario y precio lleva fecha y fuente; contactamos con los operadores y corregimos el mismo día. Guía independiente, sin vínculo con ningún operador.',
+  },
+  pt: {
+    kicker: 'Caminho Português da Costa · Porto → Santiago',
+    h1: 'O Caminho da Costa, verificado no terreno',
+    lead: `${stages.length} etapas, ${totalKm} km, e a travessia do Minho explicada como está hoje: quem atravessa, a que horas e por quanto.`,
+    ctaFerry: 'Atravessar o Minho hoje', ctaStages: `Ver as ${stages.length} etapas`,
+    ferryLabel: 'Travessia · hoje', ferryVerified: `verificado ${verified}`,
+    ferryLine: `${ops.length} táxis fluviais licenciados · desde ${eur(minFare)}`,
+    ferryCta: 'Horários, operadores e telefones →',
+    xKicker: 'Ano Santo', xH: 'Xacobeo 2027: reserva mais cedo',
+    xP: 'A Porta Santa abre a 31 de dezembro de 2026. Quando reservar, mês a mês, e o que muda na Costa.',
+    xCta: 'Preparar o Caminho em 2027 →',
+    stagesH: 'As etapas', boat: 'barco', allStages: 'Todas as etapas e onde dormir →',
+    links: [['Dormir em Caminha', 'Albergues e quartos'], ['Comer em Caminha', 'Menus do peregrino'], ['Porto → Caminha', 'Comboio e autocarro'], ['Planear os dias', 'Planeador']],
+    trustH: 'Como verificamos:', trust: 'cada horário e preço tem data e fonte; contactamos os operadores e corrigimos no próprio dia. Guia independente, sem ligação a operadores.',
+  },
+}[lang];
+const linkHrefs = [caminhaStayPath(lang), EAT[lang], logisticsPath(lang, 'getting-there'), `/${lang}/planner/`];
+const ferryHref = `/${lang}/caminha-ferry-status/`;
+const card = 'flex flex-col gap-0.5 rounded-2xl border border-slate-200 bg-white p-4 no-underline text-forest-900 hover:border-forest-600';
+---
+<section class="mx-auto max-w-6xl lg:px-8 lg:pt-10 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+  <Image src={hero} alt="" widths={[390, 780, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-56 w-full object-cover sm:h-72 lg:order-2 lg:h-96 lg:rounded-3xl" />
+  <div class="flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:px-0 lg:pt-0">
+    <p class="text-xs font-bold uppercase tracking-wider text-earth-600">{T.kicker}</p>
+    <h1 class="text-3xl font-bold leading-tight text-forest-900 sm:text-4xl lg:text-5xl">{T.h1}</h1>
+    <p class="text-slate-700 lg:text-lg">{T.lead}</p>
+    <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+      <a href={ferryHref} class="flex min-h-13 items-center justify-center rounded-full bg-forest-600 px-6 font-bold text-white no-underline hover:bg-forest-700 hover:text-white">{T.ctaFerry}</a>
+      <a href={hubPath(lang)} class="flex min-h-13 items-center justify-center rounded-full border-2 border-forest-600 px-6 font-bold text-forest-600 no-underline hover:bg-forest-50">{T.ctaStages}</a>
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto mt-8 grid max-w-6xl gap-5 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+  <a href={ferryHref} class="flex flex-col gap-2 rounded-2xl bg-forest-900 p-5 text-white no-underline hover:text-white lg:col-span-2 lg:p-7">
+    <span class="flex justify-between gap-3 text-xs"><span class="font-bold uppercase tracking-wider text-earth-300">{T.ferryLabel}</span><span class="text-slate-300">{T.ferryVerified}</span></span>
+    <ul class="tabular grid gap-x-6 gap-y-2 sm:grid-cols-3">
+      {ops.map((o) => (
+        <li class:list={['border-t border-white/15 pt-2', { 'opacity-85': o.closed }]}>
+          <span class="flex flex-wrap items-center justify-between gap-2"><b>{o.name}</b>{o.closed ? <span class="rounded-full bg-earth-300 px-2 py-0.5 text-xs font-bold text-forest-950">{CLOSED}</span> : <span class="font-bold text-earth-300">{eur(o.adultEUR)}</span>}</span>
+          <span lang={lang !== 'en' && !o.hoursI18n ? 'en' : undefined} class="block text-sm text-slate-300">{o.hoursText}</span>
+        </li>
+      ))}
+    </ul>
+    <span class="text-sm text-slate-300">{T.ferryLine}</span>
+    <span class="font-bold text-earth-300">{T.ferryCta}</span>
+  </a>
+  <a href={logisticsPath(lang, 'xacobeo-2027')} class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 no-underline text-slate-700 hover:border-forest-600 lg:p-6">
+    <span class="text-xs font-bold uppercase tracking-wider text-earth-600">{T.xKicker}</span>
+    <span class="text-xl font-bold text-forest-900">{T.xH}</span>
+    <span>{T.xP}</span>
+    <span class="font-bold text-forest-600">{T.xCta}</span>
+  </a>
+</div>
+
+<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+  <div class="mb-3 flex items-baseline justify-between"><h2 class="text-2xl font-bold text-forest-900 lg:text-3xl">{T.stagesH}</h2><span class="text-sm text-slate-600">{totalKm} km</span></div>
+  <ol class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+    {stages.map((s) => {
+      const crossing = s.id === 'caminha-a-guarda';
+      return (
+        <li>
+          <a href={stagePath(lang, s.id)} class:list={['flex min-h-14 items-center gap-3 rounded-2xl border bg-white px-4 py-3 no-underline text-forest-900', crossing ? 'border-2 border-forest-600 bg-forest-50' : 'border-slate-200 hover:border-forest-600']}>
+            <span class="tabular w-6 font-bold text-slate-500">{s.data.order}</span>
+            <span class="flex-1 font-semibold">{s.data.from} → {s.data.to}{crossing && <span class="ml-1 text-xs font-bold text-earth-600">· {T.boat}</span>}</span>
+            <span class="tabular text-sm text-slate-600">{km(s.data.distanceKm)}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+  <a href={hubPath(lang)} class="mt-3 inline-flex min-h-11 items-center font-bold">{T.allStages}</a>
+</section>
+
+<section class="mx-auto mt-6 grid max-w-6xl grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+  {T.links.map(([title, sub], i) => (
+    <a href={linkHrefs[i]} class={card}><b>{title}</b><span class="text-sm text-slate-600">{sub}</span></a>
+  ))}
+</section>
+
+<section class="mx-auto mt-8 mb-4 flex max-w-6xl gap-3 px-4 text-sm text-slate-700 sm:px-6 lg:px-8">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f6035" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="shrink-0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+  <p><b>{T.trustH}</b> {T.trust}</p>
+</section>
